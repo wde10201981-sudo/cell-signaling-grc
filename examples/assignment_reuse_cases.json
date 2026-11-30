@@ -1,0 +1,323 @@
+{
+  "synthetic": true,
+  "baseline_commit": "0b33148bcd322ebf1f2f20ee342d7d4c6281e93a",
+  "pattern_sha256": "32b0cd59c0a389cccdbe6710d77df1a3dc98c39f2924a09ece8d8d6ac72ed4d6",
+  "rule": {
+    "id": "GW-PROBE-INFORMATION-OWNER",
+    "version": "0.1",
+    "pattern": "responsibility-assignment-0.1",
+    "source": {
+      "document": "Information-Security-Policy.docx",
+      "section": "4.0 / Information Classification and Handling",
+      "quote": "All information assets must have an information owner established within the lines of business.",
+      "sha256": "d87cd42c352005a4b26dbe8bbf77e318394d3630e561d40cf5c06d014177de3f"
+    },
+    "responsibility": "information_ownership",
+    "interpretation_status": "draft"
+  },
+  "base_packet": {
+    "organization": "DEMO",
+    "evaluation_time": "2026-11-30T18:00:00Z",
+    "expected_systems": [
+      "ASSET-REGISTER"
+    ],
+    "inventory": {
+      "complete": true,
+      "reconciled_systems": [
+        "ASSET-REGISTER"
+      ],
+      "source_ref": "synthetic/inventory"
+    },
+    "accounts": [
+      {
+        "system_id": "ASSET-REGISTER",
+        "account_id": "DATASET-1"
+      }
+    ],
+    "parties": [
+      {
+        "id": "EMP-1",
+        "kind": "employee",
+        "source_ref": "synthetic/directory/EMP-1"
+      }
+    ],
+    "evidence": []
+  },
+  "cases": [
+    {
+      "id": "owner_assigned",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "supported",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "missing_record",
+      "evidence": [],
+      "expected_assignment_facet": "not_established",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "explicitly_unassigned",
+      "evidence": [
+        {
+          "id": "E-ABSENT",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "unassigned",
+          "party_ids": [],
+          "source_ref": "synthetic/E1",
+          "source_text": "DATASET-1 has no assigned information owner.",
+          "quote": "DATASET-1 has no assigned information owner.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "gap",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "conflicting_assignment",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        },
+        {
+          "id": "E-ABSENT",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "unassigned",
+          "party_ids": [],
+          "source_ref": "synthetic/E1",
+          "source_text": "DATASET-1 has no assigned information owner.",
+          "quote": "DATASET-1 has no assigned information owner.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "needs_review",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "different_responsibility",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "account_management",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "not_established",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "different_asset",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-2",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "not_established",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "withdrawn_assignment",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": true
+        }
+      ],
+      "expected_assignment_facet": "not_established",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "unknown_party",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "MISSING"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "needs_review",
+      "limitation": "Only the assignment facet is tested; business-line condition is not established."
+    },
+    {
+      "id": "business_line_owner",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1. EMP-1 belongs to the Retail Banking line of business.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1. EMP-1 belongs to the Retail Banking line of business.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "supported",
+      "limitation": "The unchanged pattern gives the same assignment result regardless of business-line affiliation. This is NOT support for the full policy clause."
+    },
+    {
+      "id": "non_business_line_owner",
+      "evidence": [
+        {
+          "id": "E1",
+          "revision": "1",
+          "organization": "DEMO",
+          "system_id": "ASSET-REGISTER",
+          "account_id": "DATASET-1",
+          "responsibility": "information_ownership",
+          "assertion": "assigned",
+          "party_ids": [
+            "EMP-1"
+          ],
+          "source_ref": "synthetic/E1",
+          "source_text": "EMP-1 is assigned as information owner of DATASET-1. EMP-1 belongs to the external support team outside the lines of business.",
+          "quote": "EMP-1 is assigned as information owner of DATASET-1. EMP-1 belongs to the external support team outside the lines of business.",
+          "reviewed": true,
+          "authoritative": true,
+          "received_at": "2026-11-30T10:00:00Z",
+          "valid_from": "2026-11-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z",
+          "withdrawn": false
+        }
+      ],
+      "expected_assignment_facet": "supported",
+      "limitation": "The unchanged pattern gives the same assignment result regardless of business-line affiliation. This is NOT support for the full policy clause."
+    }
+  ]
+}

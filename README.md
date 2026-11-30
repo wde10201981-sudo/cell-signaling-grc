@@ -74,3 +74,7 @@ python -m cell_signaling.run_local_assessment --run
 Runs one synthetic limited-scope assignment, saves reviewable run history to
 `local-output/`, and grants no operational authority. See [Windows startup,
 assessment memory and limits](docs/LOCAL-AI.md). Offline tests do not run a model.
+
+## Deterministic responsibility assignment
+
+Run `python -m cell_signaling.assignment_demo` without Ollama to evaluate the first versioned policy requirement against structured synthetic evidence. See [Responsibility assignment](docs/RESPONSIBILITY-ASSIGNMENT.md) for the input contract, outcome meanings and limitations. This draft pattern fits the existing cell record model and does not alter the frozen AI probes.

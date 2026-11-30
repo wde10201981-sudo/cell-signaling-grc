@@ -1,0 +1,13 @@
+{
+  "id": "GW-REQ-ACCOUNT-001",
+  "version": "0.1",
+  "pattern": "responsibility-assignment-0.1",
+  "source": {
+    "document": "Information-Security-Policy.docx",
+    "section": "4.0 / Account Management and Access Control / first paragraph",
+    "quote": "All accounts must have an individual employee or group assigned to be responsible for account management.  This may be a combination of the business unit and information technology (IT).",
+    "sha256": "d87cd42c352005a4b26dbe8bbf77e318394d3630e561d40cf5c06d014177de3f"
+  },
+  "responsibility": "account_management",
+  "interpretation_status": "draft"
+}

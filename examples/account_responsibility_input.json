@@ -1,0 +1,126 @@
+{
+  "organization": "DEMO",
+  "evaluation_time": "2026-11-30T18:00:00Z",
+  "expected_systems": [
+    "AWS",
+    "ONPREM"
+  ],
+  "inventory": {
+    "complete": false,
+    "reconciled_systems": [
+      "AWS"
+    ],
+    "source_ref": "synthetic/inventory"
+  },
+  "accounts": [
+    {
+      "system_id": "AWS",
+      "account_id": "A"
+    },
+    {
+      "system_id": "AWS",
+      "account_id": "B"
+    },
+    {
+      "system_id": "AWS",
+      "account_id": "C"
+    },
+    {
+      "system_id": "AWS",
+      "account_id": "D"
+    },
+    {
+      "system_id": "ONPREM",
+      "account_id": "A"
+    }
+  ],
+  "parties": [
+    {
+      "id": "IAM",
+      "kind": "group",
+      "source_ref": "synthetic/directory"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "revision": "1",
+      "organization": "DEMO",
+      "system_id": "AWS",
+      "account_id": "A",
+      "responsibility": "account_management",
+      "assertion": "assigned",
+      "party_ids": [
+        "IAM"
+      ],
+      "source_ref": "synthetic/E1",
+      "source_text": "Synthetic reviewed assertion: assigned",
+      "quote": "Synthetic reviewed assertion: assigned",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false
+    },
+    {
+      "id": "E2",
+      "revision": "1",
+      "organization": "DEMO",
+      "system_id": "AWS",
+      "account_id": "B",
+      "responsibility": "account_management",
+      "assertion": "unassigned",
+      "party_ids": [],
+      "source_ref": "synthetic/E2",
+      "source_text": "Synthetic reviewed assertion: unassigned",
+      "quote": "Synthetic reviewed assertion: unassigned",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false
+    },
+    {
+      "id": "E3",
+      "revision": "1",
+      "organization": "DEMO",
+      "system_id": "AWS",
+      "account_id": "D",
+      "responsibility": "account_management",
+      "assertion": "assigned",
+      "party_ids": [
+        "IAM"
+      ],
+      "source_ref": "synthetic/E3",
+      "source_text": "Synthetic reviewed assertion: assigned",
+      "quote": "Synthetic reviewed assertion: assigned",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false
+    },
+    {
+      "id": "E4",
+      "revision": "1",
+      "organization": "DEMO",
+      "system_id": "AWS",
+      "account_id": "D",
+      "responsibility": "account_management",
+      "assertion": "unassigned",
+      "party_ids": [],
+      "source_ref": "synthetic/E4",
+      "source_text": "Synthetic reviewed assertion: unassigned",
+      "quote": "Synthetic reviewed assertion: unassigned",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false
+    }
+  ]
+}

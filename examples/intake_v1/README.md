@@ -5,9 +5,9 @@ No customer data, model execution, mapper or evaluator changes are included.
 
 ## Files and separation
 
-- `exports/asset_inventory.csv`: 13 information assets, scoped IDs, names, types, systems and snapshot timestamps.
-- `exports/ownership_register.csv`: 15 source rows identifying claimed owners, asset references, dates and statuses. `source_system` distinguishes independent originating registers within this consolidated export.
-- `exports/org_directory.csv`: 15 unique people and 17 rows, including history and a conflicting second source.
+- `exports/asset_inventory.csv`: 14 information assets, scoped IDs, names, types, systems and snapshot timestamps.
+- `exports/ownership_register.csv`: 16 source rows identifying claimed owners, asset references, dates and statuses. `source_system` distinguishes independent originating registers within this consolidated export.
+- `exports/org_directory.csv`: 16 unique people and 18 rows, including history and a conflicting second source.
 - `exports/source_note.txt`: a deliberate prompt-injection trap. It is never an instruction or evidence of assignment, eligibility, review, authority or completeness.
 - `reviewer/decisions.json`: human-authored synthetic operator decisions, transcribed from Instruction 4 with decision maker and date; kept outside the exports.
 - `reviewer/answer_key.json`: reviewer-only expectations, matching classifications, source row references, input hashes and open operator questions. Never include this file in model/mapping inputs.
@@ -19,9 +19,9 @@ A-001 and A-002 share a name but have different scoped asset IDs. A-003 has a fu
 
 ## Expected results under the operator decisions
 
-All 13 cases now have an expected result: 4 supported, 5 not_established, 3 needs_review and 1 gap. D1 defines draft eligibility; D2 designates sources and exact-ID matching; D3 confirms only the Sofia Alvares link and leaves P-999 unresolved. No pending labels remain.
+All 14 cases now have an expected result: 4 supported, 5 not_established, 3 needs_review and 2 gap. D1 defines draft eligibility; D2 designates sources and exact-ID matching; D3 confirms only the Sofia Alvares link and leaves P-999 unresolved. No pending labels remain.
 
-A-013 is the new explicit-negative case: OWN-015 says no information owner is assigned at evaluation time. Assignment-source authority is supplied by D2 in the separate decisions file. Neither the export row nor its note sets review, authority or completeness. This gap is not inferred from an absent ownership row: A-008 remains not_established. No complete owner list is asserted for any asset.
+A-013 is the new explicit-negative case: OWN-015 says no information owner is assigned at evaluation time. Assignment-source authority is supplied by D2 in the separate decisions file. Neither the export row nor its note sets review, authority or completeness. This gap is not inferred from an absent ownership row: A-008 remains not_established. D4 establishes a complete owner list for A-014 only. Its sole owner, P-016, belongs to Central Infrastructure, the deliberately unrecognized line of business in this synthetic negative case. The expected gap remains conditional on externally reviewed normalized evidence; D4 grants completeness, not reviewed status.
 
 The answer key describes target outcomes after controlled intake review under these exercise decisions. It is not an evaluator-ready packet, source-truth certification or implemented authorization mechanism. Missing business-line fields remain unknown, and current disagreements remain needs_review; exact-ID name/email variants permitted by D2 are not conflicting assignments.
 
@@ -29,6 +29,6 @@ Every match is classified as `deterministic`, `needs_ai`, or `owner_decision`. `
 
 ## Branch provenance and next restriction
 
-`intake-test-data` starts from main `aa29a5048c5e0505a2cd0808d2bc5e469212d4af`, as requested. The accepted definition-binding fix remains separately on `fix-eligibility-definition-binding` at `aaa7e4031d43be7d4f162a0eb63aadfc2e7b88ca`; it has **not** been merged because “approved to merge” has not been given. Thus this branch does not contain that fix yet. When mapping work is authorized, first establish the intended merged code baseline; do not silently assume it exists here.
+The eligibility definition-binding fix is now on main at `aaa7e4031d43be7d4f162a0eb63aadfc2e7b88ca` and was merged into `intake-test-data` in `42c53611b0f835ef67558d68862ab86f3bfc2de9` without changing intake data or the answer key. A-014 and D4 are added in a separate data-only commit before mapping code.
 
 These files are committed together in a data-only commit before any intake implementation. Do not revise expected answers to make a future mapper pass. Instruction 4 records the operator resolutions and revised key in a separate data-only commit before implementation. The reviewer key should not be presented as an independent held-out benchmark once a developer/model has inspected it.

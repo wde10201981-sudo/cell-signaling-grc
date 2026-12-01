@@ -27,6 +27,21 @@
         "directory_person_id": "P-003"
       },
       "scope_note": "This confirms this fixture match only; it is not a general name-matching rule."
+    },
+    {
+      "id": "D4",
+      "decision_text": "For this synthetic exercise, the ownership register is complete for A-014 at 2026-12-01T12:00:00Z.",
+      "person": "Will Ellison",
+      "date": "2026-12-01",
+      "scope": {
+        "organization_id": "DEMO-BANK",
+        "asset_id": "A-014",
+        "evaluation_time": "2026-12-01T12:00:00Z"
+      },
+      "grants": {
+        "assignments_complete": true
+      },
+      "source": "Instruction 5, Job 1; this decision grants completeness only, not review of records."
     }
   ]
 }

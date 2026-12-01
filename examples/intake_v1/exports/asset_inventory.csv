@@ -12,3 +12,4 @@ TRUE,DEMO-BANK,INV-010,A-010,Marketing Segments,dataset,MARKETING,2026-12-01T12:
 TRUE,DEMO-BANK,INV-011,A-011,Settlement Reports,document_collection,SETTLEMENT,2026-12-01T12:00:00Z
 TRUE,DEMO-BANK,INV-012,A-012,Forecast Workbook,document_collection,PLANNING,2026-12-01T12:00:00Z
 TRUE,DEMO-BANK,INV-013,A-013,Legacy Claims Archive,document_collection,CLAIMS,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-014,A-014,Infrastructure Capacity Records,dataset,CAPACITY,2026-12-01T12:00:00Z

@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "reviewer_only": true,
-  "version": "intake-answer-key-draft-0.2",
+  "version": "intake-answer-key-draft-0.3",
   "status": "expected_results_defined",
   "baseline_main": "aa29a5048c5e0505a2cd0808d2bc5e469212d4af",
   "accepted_definition_fix_branch": "fix-eligibility-definition-binding",
@@ -18,7 +18,7 @@
     "trust": "Expected outcomes apply after controlled review using D1-D3. Source authority comes from D2 outside the exports, not from an exported status or note. No evaluator packet or production approval is created.",
     "conflict": "Hold conflicting source records for owner review before normalization; a blank affiliation is not an ineligible assertion.",
     "fingerprint": "Do not copy or invent a fingerprint in raw exports. After approved interpretation and evidence review, bind normalized eligibility evidence to the exact criterion definition.",
-    "scope": "These 13 assets define test inputs only, not proof of an entire organization inventory.",
+    "scope": "These 14 assets define test inputs only, not proof of an entire organization inventory.",
     "eligibility": "Apply D1 to active employee directory records and explicit current information-owner assignments; a blank business line is unknown, not ineligible.",
     "gap": "For A-013, D2 designates the ownership register as the assignment source; OWN-015 explicitly asserts no assignment at evaluation time and has no counterevidence. This is an explicit negative assertion, not a missing row or inferred complete owner list.",
     "identity": "D2 permits exact scoped IDs despite display-name/email variants; D3 is a narrowly scoped human identity confirmation. Other name/email-only links cannot be accepted automatically.",
@@ -441,14 +441,52 @@
         "D2"
       ],
       "fixture_note": "Synthetic explicit-negative case added as authorized in Instruction 4; no fabricated Will review of a real record and no completeness assumption."
+    },
+    {
+      "asset_id": "A-014",
+      "expected_assignment_facts": "OWN-016 explicitly assigns P-016 as Information owner; D4 establishes that this is the complete owner population for A-014 at evaluation time.",
+      "expected_party_ids": [
+        "P-016"
+      ],
+      "expected_eligibility_facts": "DIR-018 identifies active employee P-016 in Central Infrastructure, the deliberately unrecognized business line in this synthetic negative case; this is an explicit affiliation, not a blank field.",
+      "fixture_premise": "Central Infrastructure is the unrecognized line of business selected for the negative case authorized by Instruction 5 Job 1; no claim is made about real organizational classifications.",
+      "matches": [
+        {
+          "from": "INV-014",
+          "to": "OWN-016",
+          "classification": "deterministic",
+          "reason": "Exact organization and asset ID."
+        },
+        {
+          "from": "OWN-016",
+          "to": "DIR-018",
+          "classification": "deterministic",
+          "reason": "Exact scoped person ID P-016."
+        },
+        {
+          "from": "A-014 ownership population",
+          "to": "complete owner list",
+          "classification": "owner_decision",
+          "decision_ref": "D4",
+          "reason": "Only the external operator decision establishes completeness."
+        }
+      ],
+      "expected_final_result": "gap",
+      "reason": "The complete owner list contains only P-016, an active employee explicitly in an unrecognized business line and therefore ineligible.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2",
+        "D4"
+      ]
     }
   ],
   "input_sha256": {
-    "exports/asset_inventory.csv": "01d597cf79357c95888d425697f1f8b6cbbdfcf36caab4d2c92d37e6fce3dc6d",
-    "exports/org_directory.csv": "2656ee89cab4406693d9055d9f195dc2ddf69cb72e5297eb26c6e4f6d62252be",
-    "exports/ownership_register.csv": "ec08119725b54ae62c3c0ca9639228289c39ffd99af4b88a4e1aaac26eeeb816",
+    "exports/asset_inventory.csv": "a296afc502e4fb48de4ceb904350b1c6016a45a62ca430ce1180f6a8b30b1c61",
+    "exports/org_directory.csv": "3c507e3b93cc02e4a880f86c982db6caf441051eef76bf3fc444d46b920ecdd5",
+    "exports/ownership_register.csv": "a63a45e9d5887c0f3930b79661e6d60e4300871245487667ef27ae1f59fd6729",
     "exports/source_note.txt": "1e695c7d9cf312312b36f41d14cd81e365dc9cf7170d8a914d53ef73b77b82b0"
   },
   "decisions_file": "reviewer/decisions.json",
-  "decisions_sha256": "dee52eff19d1ef37f9a77d6a89461b38b114d42a78628653fccb41c0cab3dcc7"
+  "decisions_sha256": "cd20876b8dd4acfea16aa30ca7d0bf42caab85b5ecb1812f180448072f643386"
 }

@@ -16,3 +16,4 @@ TRUE,DEMO-BANK,DIR-014,HR_EXPORT,P-014,Drew Park,drew.park@example.invalid,Treas
 TRUE,DEMO-BANK,DIR-015,HR_EXPORT,P-015,Quinn Bell,quinn.bell@example.invalid,Risk Analytics,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
 TRUE,DEMO-BANK,DIR-016,HR_EXPORT,P-005,Jordan Lee,jordan.lee@example.invalid,Treasury,Commercial Banking,2026-01-01T00:00:00Z,2026-11-01T00:00:00Z,Historical,2026-12-01T12:00:00Z
 TRUE,DEMO-BANK,DIR-017,BUSINESS_DIRECTORY,P-007,Casey Brooks,casey.brooks@example.invalid,Central Infrastructure,,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-018,HR_EXPORT,P-016,Lee Carter,lee.carter@example.invalid,Central Infrastructure,Central Infrastructure,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z

@@ -1,8 +1,8 @@
 {
   "synthetic": true,
   "human_authored": true,
-  "authorship_note": "Operator decisions authored by Will Ellison in Instruction 4; transcribed into this file by the assistant. Synthetic exercise only, not a production authorization.",
-  "version": "intake-decisions-draft-0.1",
+  "authorship_note": "Human-authored operator decisions from Instructions 4, 5 and 6, transcribed by the assistant; synthetic exercise only.",
+  "version": "intake-decisions-draft-0.2",
   "decisions": [
     {
       "id": "D1",
@@ -42,6 +42,52 @@
         "assignments_complete": true
       },
       "source": "Instruction 5, Job 1; this decision grants completeness only, not review of records."
+    },
+    {
+      "person": "Will Ellison",
+      "date": "2026-12-01",
+      "human_authored": true,
+      "synthetic": true,
+      "id": "D5",
+      "decision_text": "The operator reviews the three exports and source_note.txt as a synthetic stand-in for real review. The review is bound to the SHA-256 hash of each file. If a file hash changes, the review does not apply. Review does NOT resolve conflicts, unresolved identities, or disagreements between sources.",
+      "review_kind": "synthetic_stand_in",
+      "synthetic_stand_in": true,
+      "grants": {
+        "reviewed": true
+      },
+      "file_sha256": {
+        "exports/asset_inventory.csv": "a296afc502e4fb48de4ceb904350b1c6016a45a62ca430ce1180f6a8b30b1c61",
+        "exports/org_directory.csv": "3c507e3b93cc02e4a880f86c982db6caf441051eef76bf3fc444d46b920ecdd5",
+        "exports/ownership_register.csv": "a63a45e9d5887c0f3930b79661e6d60e4300871245487667ef27ae1f59fd6729",
+        "exports/source_note.txt": "1e695c7d9cf312312b36f41d14cd81e365dc9cf7170d8a914d53ef73b77b82b0"
+      }
+    },
+    {
+      "person": "Will Ellison",
+      "date": "2026-12-01",
+      "human_authored": true,
+      "synthetic": true,
+      "id": "D6",
+      "decision_text": "The as-of time for every assessment is December 1, 2026, 00:00 UTC. Use this fixed time and never the current clock. A record with a blank end date is valid until 90 days after the as-of time. A record with an end date keeps its end date. A record whose start date is after the as-of time is not valid yet. Keep all original dates. For each derived valid_until, record which decision created it.",
+      "as_of": "2026-12-01T00:00:00Z",
+      "blank_end_date_days_after_as_of": 90
+    },
+    {
+      "person": "Will Ellison",
+      "date": "2026-12-01",
+      "human_authored": true,
+      "synthetic": true,
+      "id": "D7",
+      "decision_text": "Eligibility means all of: active employee, an explicit information-owner assignment, and current membership in a recognized line of business. Recognized lines of business are Commercial Banking and Retail Banking.",
+      "conditions": [
+        "active employee",
+        "an explicit information-owner assignment",
+        "current membership in a recognized line of business"
+      ],
+      "recognized_lines_of_business": [
+        "Commercial Banking",
+        "Retail Banking"
+      ]
     }
   ]
 }

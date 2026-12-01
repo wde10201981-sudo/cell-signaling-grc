@@ -220,7 +220,8 @@
       "subject_id": "business_line_owner",
       "party_id": "EMP-1",
       "criterion_id": "information_owner_in_business_line",
-      "criterion_version": "draft-0.1"
+      "criterion_version": "draft-0.1",
+      "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
     },
     {
       "id": "ELIG-2-0",
@@ -242,7 +243,8 @@
       "subject_id": "non_business_line_owner",
       "party_id": "EMP-2",
       "criterion_id": "information_owner_in_business_line",
-      "criterion_version": "draft-0.1"
+      "criterion_version": "draft-0.1",
+      "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
     },
     {
       "id": "ELIG-4-0",
@@ -264,7 +266,8 @@
       "subject_id": "conflicting_eligibility",
       "party_id": "EMP-4",
       "criterion_id": "information_owner_in_business_line",
-      "criterion_version": "draft-0.1"
+      "criterion_version": "draft-0.1",
+      "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
     },
     {
       "id": "ELIG-4-1",
@@ -286,7 +289,8 @@
       "subject_id": "conflicting_eligibility",
       "party_id": "EMP-4",
       "criterion_id": "information_owner_in_business_line",
-      "criterion_version": "draft-0.1"
+      "criterion_version": "draft-0.1",
+      "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
     },
     {
       "id": "ELIG-6-0",
@@ -308,7 +312,8 @@
       "subject_id": "incomplete_owner_list",
       "party_id": "EMP-6",
       "criterion_id": "information_owner_in_business_line",
-      "criterion_version": "draft-0.1"
+      "criterion_version": "draft-0.1",
+      "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
     }
   ]
 }

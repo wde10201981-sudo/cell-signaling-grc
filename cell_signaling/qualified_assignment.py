@@ -12,10 +12,30 @@ from .responsibility_assignment import (
 )
 from .models import GRCRecord
 
-VERSION = 'qualified-assignment-0.1'
+VERSION = 'qualified-assignment-0.2'
 SUBJECT_KEYS = ('subject_type', 'namespace', 'subject_id')
 COMMON = ('id', 'revision', 'organization', 'source_ref', 'source_text', 'quote',
           'reviewed', 'authoritative', 'received_at', 'valid_from', 'valid_until', 'withdrawn')
+
+
+def definition_fingerprint(rule):
+    """SHA-256 of canonical JSON for the exact eligibility definition.
+
+    Reuses digest(): sorted object keys, compact separators, ensure_ascii=True,
+    UTF-8 bytes, and no NaN. No trimming, case folding or prose normalization.
+    Ordered test_conditions are definition data, not executable instructions.
+    Effective responsibility and owner quantifier are also bound so changing
+    those test conditions cannot reuse evidence from a different interpretation.
+    The stored fingerprint itself is deliberately excluded from its own hash.
+    """
+    c = rule['eligibility']
+    return digest({
+        'id': c['id'], 'version': c['version'], 'description': c['description'],
+        'definition_ref': c['definition_ref'],
+        'test_conditions': {'criterion_conditions': c['test_conditions'],
+                            'responsibility': rule['responsibility'],
+                            'owner_quantifier': rule['owner_quantifier']},
+    })
 
 
 def subject_key(row):
@@ -38,8 +58,12 @@ def validate_and_adapt(rule, packet):
                  'interpretation_status', 'eligibility', 'owner_quantifier'))
     require(rule['pattern'] == VERSION, 'Unsupported qualified pattern')
     require(rule['owner_quantifier'] == 'at_least_one', 'Only explicit at_least_one interpretation supported')
-    exact(rule['eligibility'], ('id', 'version', 'description', 'definition_ref'))
-    require(all(text(v) for v in rule['eligibility'].values()), 'Eligibility definition required')
+    exact(rule['eligibility'], ('id', 'version', 'description', 'definition_ref',
+                                'test_conditions', 'definition_fingerprint'))
+    require(all(text(rule['eligibility'][k]) for k in
+                ('id', 'version', 'description', 'definition_ref', 'definition_fingerprint')),
+            'Eligibility definition required')
+    texts(rule['eligibility']['test_conditions'])
     exact(packet, ('organization', 'evaluation_time', 'expected_namespaces', 'inventory',
                    'subjects', 'parties', 'assignments', 'eligibility_evidence'))
     texts(packet['expected_namespaces'])
@@ -73,7 +97,12 @@ def validate_and_adapt(rule, packet):
         ids.add(e['id'])
     now = timestamp(packet['evaluation_time'])
     for e in packet['eligibility_evidence']:
-        exact(e, COMMON + SUBJECT_KEYS + ('responsibility','party_id','criterion_id','criterion_version','assertion'))
+        # Missing fingerprints are valid legacy/wrong-context evidence, not
+        # processing errors. Unknown fields still fail the strict contract.
+        fingerprint_keys = ('definition_fingerprint',) if isinstance(e, dict) and 'definition_fingerprint' in e else ()
+        exact(e, COMMON + SUBJECT_KEYS + ('responsibility','party_id','criterion_id','criterion_version','assertion') + fingerprint_keys)
+        require(e.get('definition_fingerprint') is None or isinstance(e['definition_fingerprint'], str),
+                'Evidence definition fingerprint must be text or null')
         subject_identity(e)
         for k in ('id','revision','organization','source_ref','responsibility','party_id','criterion_id','criterion_version'):
             require(text(e[k]), 'Eligibility identity field required: ' + k)
@@ -110,6 +139,9 @@ def evaluate(rule, packet):
     now, assignment = validate_and_adapt(rule, packet)
     rows, used = [], set()
     criterion = rule['eligibility']
+    expected_fingerprint = definition_fingerprint(rule)
+    # A stale caller-supplied criterion fingerprint must not authorize reuse.
+    definition_matches = criterion['definition_fingerprint'] == expected_fingerprint
     party_directory = {p['id'] for p in packet['parties']}
     for subject, base in zip(packet['subjects'], assignment['rows']):
         assigned_ids = set()
@@ -122,6 +154,8 @@ def evaluate(rule, packet):
                        if subject_key(e) == subject_key(subject)
                        and e['party_id'] == party and e['responsibility'] == rule['responsibility']
                        and e['criterion_id'] == criterion['id'] and e['criterion_version'] == criterion['version']
+                       and definition_matches
+                       and e.get('definition_fingerprint') == expected_fingerprint
                        and admissible(e, now)]
             used.update(e['id'] for e in records)
             parties.append({'party_id': party,

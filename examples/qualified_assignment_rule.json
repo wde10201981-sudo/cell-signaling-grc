@@ -1,7 +1,7 @@
 {
   "id": "GW-REQ-INFORMATION-OWNER-001",
   "version": "0.1",
-  "pattern": "qualified-assignment-0.1",
+  "pattern": "qualified-assignment-0.2",
   "source": {
     "document": "Information-Security-Policy.docx",
     "section": "4.0 / Information Classification and Handling",
@@ -15,6 +15,11 @@
     "id": "information_owner_in_business_line",
     "version": "draft-0.1",
     "description": "Party is eligible to serve as information owner for this asset and is established within a recognized line of business.",
-    "definition_ref": "synthetic/owner-eligibility-definition/draft-0.1"
+    "definition_ref": "synthetic/owner-eligibility-definition/draft-0.1",
+    "test_conditions": [
+      "The party is eligible to serve as information owner for the scoped information asset under the referenced role definition.",
+      "The party is established within a recognized line of business for that information asset."
+    ],
+    "definition_fingerprint": "1a31da4f103e0dd855a744da3e2dee854caded3e4f18d64dfabd7c3f441c73e4"
   }
 }

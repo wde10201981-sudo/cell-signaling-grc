@@ -1,0 +1,27 @@
+{
+  "id": "GW-REQ-INFORMATION-OWNER-001",
+  "version": "intake-draft-0.1",
+  "pattern": "qualified-assignment-0.2",
+  "source": {
+    "document": "Information-Security-Policy.docx",
+    "section": "4.0 / Information Classification and Handling",
+    "quote": "All information assets must have an information owner established within the lines of business.",
+    "sha256": "d87cd42c352005a4b26dbe8bbf77e318394d3630e561d40cf5c06d014177de3f"
+  },
+  "responsibility": "information_ownership",
+  "interpretation_status": "draft",
+  "owner_quantifier": "at_least_one",
+  "eligibility": {
+    "id": "intake_information_owner_eligibility",
+    "version": "draft-0.1",
+    "description": "Eligibility means all of: active employee, an explicit information-owner assignment, and current membership in a recognized line of business. Recognized lines of business are Commercial Banking and Retail Banking.",
+    "definition_ref": "examples/intake_v1/reviewer/decisions.json#D7",
+    "test_conditions": [
+      "active employee",
+      "an explicit information-owner assignment",
+      "current membership in a recognized line of business",
+      "recognized_lines_of_business: [\"Commercial Banking\",\"Retail Banking\"]"
+    ],
+    "definition_fingerprint": "399d84a9655433b2ac1fa398eaf44b9a5db4c6f0166889f4e5836dfa67a791ae"
+  }
+}

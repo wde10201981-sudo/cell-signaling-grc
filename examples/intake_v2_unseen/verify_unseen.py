@@ -38,9 +38,11 @@ def expected_exception_matches(exc, expected_name):
 
 def main():
     before = hashes()
-    if before['reviewer/answer_key.json'] != FROZEN_KEY_SHA256:
+    key_path = ROOT / 'reviewer' / 'answer_key.json'
+    key_sha256 = hashlib.sha256(key_path.read_bytes()).hexdigest()
+    if key_sha256 != FROZEN_KEY_SHA256:
         raise SystemExit('Frozen answer key bytes changed; stop and review, do not update the hash to force a pass.')
-    key = json.loads((ROOT / 'reviewer/answer_key.json').read_text(encoding='utf-8'))
+    key = json.loads(key_path.read_text(encoding='utf-8'))
     baseline = run_intake(ROOT)
     observed = {r['asset_id']: r for r in baseline['assets']}
     comparisons = [{'asset_id': c['asset_id'], 'scenario': c['scenario'],

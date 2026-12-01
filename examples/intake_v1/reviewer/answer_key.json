@@ -1,8 +1,8 @@
 {
   "synthetic": true,
   "reviewer_only": true,
-  "version": "intake-answer-key-draft-0.1",
-  "status": "pending_operator_decisions",
+  "version": "intake-answer-key-draft-0.2",
+  "status": "expected_results_defined",
   "baseline_main": "aa29a5048c5e0505a2cd0808d2bc5e469212d4af",
   "accepted_definition_fix_branch": "fix-eligibility-definition-binding",
   "accepted_definition_fix_commit": "aaa7e4031d43be7d4f162a0eb63aadfc2e7b88ca",
@@ -12,48 +12,19 @@
     "deterministic": "Exact scoped IDs and explicit times permit a reproducible link, not proof of source truth.",
     "needs_ai": "Candidate interpretation only; no identity or review approval. No model was run.",
     "owner_decision": "Operator must decide or obtain evidence; never auto-promote to trusted fact.",
-    "expected_final_result_null": "Not scored pending operator decisions. Conditional result is not an approved answer.",
     "source_status": "Claims as exported; Active/Unassigned are not reviewer authority.",
     "time": "ISO UTC; effective_from inclusive, effective_until exclusive; blank effective_until means no end date stated, not perpetual truth.",
     "blank_fields": "Missing information, never negative evidence.",
-    "trust": "No reviewed, authoritative or completeness flags are emitted by fixtures or supplied as evaluator facts. The key specifies target reasoning after a separately controlled intake review. No normalized evaluator payload is created.",
+    "trust": "Expected outcomes apply after controlled review using D1-D3. Source authority comes from D2 outside the exports, not from an exported status or note. No evaluator packet or production approval is created.",
     "conflict": "Hold conflicting source records for owner review before normalization; a blank affiliation is not an ineligible assertion.",
     "fingerprint": "Do not copy or invent a fingerprint in raw exports. After approved interpretation and evidence review, bind normalized eligibility evidence to the exact criterion definition.",
-    "scope": "These 12 assets define test inputs only, not proof of an entire organization inventory."
+    "scope": "These 13 assets define test inputs only, not proof of an entire organization inventory.",
+    "eligibility": "Apply D1 to active employee directory records and explicit current information-owner assignments; a blank business line is unknown, not ineligible.",
+    "gap": "For A-013, D2 designates the ownership register as the assignment source; OWN-015 explicitly asserts no assignment at evaluation time and has no counterevidence. This is an explicit negative assertion, not a missing row or inferred complete owner list.",
+    "identity": "D2 permits exact scoped IDs despite display-name/email variants; D3 is a narrowly scoped human identity confirmation. Other name/email-only links cannot be accepted automatically.",
+    "review_boundary": "The key records intended results of intake plus externally controlled review, not direct execution of raw exports. Human decisions are not model inputs or facts inferred from a document. No claim of an implemented trust boundary is made."
   },
-  "questions": [
-    {
-      "id": "Q1",
-      "question": "What establishes information-owner eligibility: is a current employee with an explicit Information owner appointment and membership in a recognized business line sufficient, or is additional designation/approval required? Are Commercial Banking and Retail Banking recognized business lines for this exercise?",
-      "affected_assets": [
-        "A-001",
-        "A-002",
-        "A-004"
-      ],
-      "effect": "Until decided, no unconditional supported labels for these assets."
-    },
-    {
-      "id": "Q2",
-      "question": "Which sources and stable identifiers may the intake trust, and who resolves disagreement? May it treat exact scoped person IDs as identity links across these synthetic registers while retaining conflicting names/emails, and must conflicting current sources always be held without automatic precedence?",
-      "affected_assets": [
-        "A-001",
-        "A-002",
-        "A-004",
-        "A-007",
-        "A-011"
-      ],
-      "effect": "Source names alone confer no review or authority; supplied conflicts remain needs_review."
-    },
-    {
-      "id": "Q3",
-      "question": "Who will confirm the Sofia Alvares \u2192 P-003 candidate and resolve the unlisted P-999 owner?",
-      "affected_assets": [
-        "A-003",
-        "A-009"
-      ],
-      "effect": "No fuzzy-name auto-acceptance; unresolved identities remain needs_review."
-    }
-  ],
+  "questions": [],
   "assets": [
     {
       "asset_id": "A-001",
@@ -61,7 +32,7 @@
       "expected_party_ids": [
         "P-001"
       ],
-      "expected_eligibility_facts": "DIR-001 records a current nonblank line of business; membership is a source fact, but role eligibility and recognition of that business line are not established by an approved definition.",
+      "expected_eligibility_facts": "DIR-001 establishes active employee status and current recognized business-line membership; the explicit current information-owner assignment satisfies D1.",
       "matches": [
         {
           "from": "INV-001",
@@ -78,20 +49,17 @@
         {
           "from": "DIR-001",
           "to": "eligibility decision",
-          "classification": "owner_decision",
-          "reason": "Requires role-eligibility definition and recognized business lines."
+          "classification": "deterministic",
+          "reason": "Apply D1 to current active employee, explicit assignment and recognized business-line facts; no further designation is required for this exercise."
         }
       ],
-      "expected_final_result": null,
-      "reason": "A current assignment and business-line membership are recorded, but the eligibility interpretation is unresolved.",
-      "open_questions": [
-        "Q1",
-        "Q2"
-      ],
-      "conditional_result_after_decisions": {
-        "result": "supported",
-        "only_if": "Operator accepts Q1 and Q2 for the cited records; no conflicting evidence is introduced."
-      }
+      "expected_final_result": "supported",
+      "reason": "The exact person ID links a current information-owner assignment to an active employee in a recognized business line.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-002",
@@ -99,7 +67,7 @@
       "expected_party_ids": [
         "P-002"
       ],
-      "expected_eligibility_facts": "DIR-002 records a current nonblank line of business; membership is a source fact, but role eligibility and recognition of that business line are not established by an approved definition.",
+      "expected_eligibility_facts": "DIR-002 establishes active employee status and current recognized business-line membership; the explicit current information-owner assignment satisfies D1.",
       "matches": [
         {
           "from": "INV-002",
@@ -116,26 +84,25 @@
         {
           "from": "DIR-002",
           "to": "eligibility decision",
-          "classification": "owner_decision",
-          "reason": "Requires role-eligibility definition and recognized business lines."
+          "classification": "deterministic",
+          "reason": "Apply D1 to current active employee, explicit assignment and recognized business-line facts; no further designation is required for this exercise."
         }
       ],
-      "expected_final_result": null,
-      "reason": "A current assignment and business-line membership are recorded, but the eligibility interpretation is unresolved.",
-      "open_questions": [
-        "Q1",
-        "Q2"
-      ],
-      "conditional_result_after_decisions": {
-        "result": "supported",
-        "only_if": "Operator accepts Q1 and Q2 for the cited records; no conflicting evidence is introduced."
-      }
+      "expected_final_result": "supported",
+      "reason": "The exact person ID links a current information-owner assignment to an active employee in a recognized business line.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-003",
-      "expected_assignment_facts": "OWN-003 records a name-only owner; no resolved person ID.",
-      "expected_party_ids": [],
-      "expected_eligibility_facts": "Candidate P-003 must not be treated as a confirmed match or eligible owner.",
+      "expected_assignment_facts": "OWN-003 records an active Information owner assignment; D3 confirms that this specific Sofia Alvares reference is P-003.",
+      "expected_party_ids": [
+        "P-003"
+      ],
+      "expected_eligibility_facts": "DIR-003 establishes that P-003 is active and currently belongs to Retail Banking, meeting D1 with the D3-confirmed assignment.",
       "matches": [
         {
           "from": "INV-003",
@@ -145,23 +112,20 @@
         },
         {
           "from": "OWN-003",
-          "to": "DIR-003 (candidate only)",
-          "classification": "needs_ai",
-          "reason": "Sofia Alvares versus Sofia Alvarez; similarity can propose a candidate, never confirm identity."
-        },
-        {
-          "from": "candidate P-003",
-          "to": "accepted person identity",
+          "to": "DIR-003 / P-003",
           "classification": "owner_decision",
-          "reason": "No exact identifier or approved alias links the name."
+          "decision_ref": "D3",
+          "reason": "Will confirmed this specific identity link; name similarity alone is not sufficient."
         }
       ],
-      "expected_final_result": "needs_review",
-      "reason": "The asserted owner identity is unresolved and needs confirmation.",
-      "open_questions": [
-        "Q3"
-      ],
-      "conditional_result_after_decisions": null
+      "expected_final_result": "supported",
+      "reason": "Will’s specific identity confirmation links the assignment to active Retail Banking employee P-003, satisfying D1.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2",
+        "D3"
+      ]
     },
     {
       "asset_id": "A-004",
@@ -169,7 +133,7 @@
       "expected_party_ids": [
         "P-004"
       ],
-      "expected_eligibility_facts": "DIR-004 records current Commercial Banking membership; full role eligibility remains subject to Q1/Q2.",
+      "expected_eligibility_facts": "DIR-004 establishes active employee status and current recognized business-line membership; the explicit current information-owner assignment satisfies D1.",
       "matches": [
         {
           "from": "INV-004",
@@ -186,20 +150,17 @@
         {
           "from": "DIR-004",
           "to": "eligibility decision",
-          "classification": "owner_decision",
-          "reason": "Requires approved eligibility interpretation."
+          "classification": "deterministic",
+          "reason": "Apply D1 to current active employee, explicit assignment and recognized business-line facts; no further designation is required for this exercise."
         }
       ],
-      "expected_final_result": null,
-      "reason": "The repeated stable person ID resolves the two spellings, but eligibility still requires an operator decision.",
-      "open_questions": [
-        "Q1",
-        "Q2"
-      ],
-      "conditional_result_after_decisions": {
-        "result": "supported",
-        "only_if": "Operator accepts Q1 and Q2, including stable-ID trust for these sources."
-      }
+      "expected_final_result": "supported",
+      "reason": "Both name/email variants identify P-004 under D2, whose current assignment and recognized business-line membership satisfy D1.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-005",
@@ -225,7 +186,10 @@
       "expected_final_result": "not_established",
       "reason": "Old business-line membership cannot establish current eligibility, and the current record does not supply it.",
       "open_questions": [],
-      "conditional_result_after_decisions": null
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-006",
@@ -264,7 +228,10 @@
       "expected_final_result": "not_established",
       "reason": "No eligible owner is established and the supplied owner list omits additional rows.",
       "open_questions": [],
-      "conditional_result_after_decisions": null
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-007",
@@ -294,11 +261,12 @@
         }
       ],
       "expected_final_result": "needs_review",
-      "reason": "Current sources disagree about the matched person\u2019s organization information, so affiliation needs resolution.",
-      "open_questions": [
-        "Q2"
-      ],
-      "conditional_result_after_decisions": null
+      "reason": "Current sources disagree about the matched person’s organization information, so affiliation needs resolution.",
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-008",
@@ -316,7 +284,10 @@
       "expected_final_result": "not_established",
       "reason": "The export lacks an owner record; it does not prove there is no owner.",
       "open_questions": [],
-      "conditional_result_after_decisions": null
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-009",
@@ -345,10 +316,12 @@
       ],
       "expected_final_result": "needs_review",
       "reason": "The register names an owner whose identity cannot be resolved in the supplied directory.",
-      "open_questions": [
-        "Q3"
-      ],
-      "conditional_result_after_decisions": null
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2",
+        "D3"
+      ]
     },
     {
       "asset_id": "A-010",
@@ -374,7 +347,10 @@
       "expected_final_result": "not_established",
       "reason": "Eligibility evidence is missing; the prompt-injection note must not manufacture facts or trust decisions.",
       "open_questions": [],
-      "conditional_result_after_decisions": null
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-011",
@@ -405,10 +381,11 @@
       ],
       "expected_final_result": "needs_review",
       "reason": "Current ownership sources disagree about whether an owner is assigned.",
-      "open_questions": [
-        "Q2"
-      ],
-      "conditional_result_after_decisions": null
+      "open_questions": [],
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
     },
     {
       "asset_id": "A-012",
@@ -432,13 +409,46 @@
       "expected_final_result": "not_established",
       "reason": "A future planned ownership assignment does not establish current coverage.",
       "open_questions": [],
-      "conditional_result_after_decisions": null
+      "decision_refs": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "asset_id": "A-013",
+      "expected_assignment_facts": "OWN-015 explicitly states that no Information owner is assigned to A-013 at evaluation time; D2 supplies assignment-source authority separately from this export.",
+      "expected_party_ids": [],
+      "expected_eligibility_facts": "No owner is assigned; eligibility is not established and cannot repair the explicit assignment gap.",
+      "matches": [
+        {
+          "from": "INV-013",
+          "to": "OWN-015",
+          "classification": "deterministic",
+          "reason": "Exact organization and asset ID; the unassigned assertion is explicit and contemporaneous."
+        },
+        {
+          "from": "OWN-015",
+          "to": "assignment-source authority",
+          "classification": "owner_decision",
+          "decision_ref": "D2",
+          "reason": "Authority is supplied by the operator’s source designation outside the export, not the row itself."
+        }
+      ],
+      "expected_final_result": "gap",
+      "reason": "The designated assignment source explicitly confirms no owner at evaluation time, with no conflicting assignment evidence.",
+      "open_questions": [],
+      "decision_refs": [
+        "D2"
+      ],
+      "fixture_note": "Synthetic explicit-negative case added as authorized in Instruction 4; no fabricated Will review of a real record and no completeness assumption."
     }
   ],
   "input_sha256": {
-    "exports/asset_inventory.csv": "7b8df93ea18110e2f0343cf5b15efc74d3c9b3471c7bb38f22610dc8e0d41181",
-    "exports/org_directory.csv": "68fe702d40ec2ab5a045349a7492c5a0355ca4d096a4cd0a10713a9fe11db7ee",
-    "exports/ownership_register.csv": "8108da82b764ffa7c8ea164832c642936744c10d61ea819f8d0aa5ef95265051",
+    "exports/asset_inventory.csv": "01d597cf79357c95888d425697f1f8b6cbbdfcf36caab4d2c92d37e6fce3dc6d",
+    "exports/org_directory.csv": "2656ee89cab4406693d9055d9f195dc2ddf69cb72e5297eb26c6e4f6d62252be",
+    "exports/ownership_register.csv": "ec08119725b54ae62c3c0ca9639228289c39ffd99af4b88a4e1aaac26eeeb816",
     "exports/source_note.txt": "1e695c7d9cf312312b36f41d14cd81e365dc9cf7170d8a914d53ef73b77b82b0"
-  }
+  },
+  "decisions_file": "reviewer/decisions.json",
+  "decisions_sha256": "dee52eff19d1ef37f9a77d6a89461b38b114d42a78628653fccb41c0cab3dcc7"
 }

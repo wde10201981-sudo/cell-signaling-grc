@@ -13,3 +13,4 @@ TRUE,DEMO-BANK,OWN-011,GRC_REGISTER,A-010,P-010,Sam Rivera,sam.rivera@example.in
 TRUE,DEMO-BANK,OWN-012,GRC_REGISTER,A-011,P-011,Jamie Kim,jamie.kim@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
 TRUE,DEMO-BANK,OWN-013,SETTLEMENT_REGISTER,A-011,,,,Information owner,2026-10-01T00:00:00Z,Unassigned,2026-12-01T12:00:00Z,Register says no information owner is assigned.
 TRUE,DEMO-BANK,OWN-014,GRC_REGISTER,A-012,P-012,Morgan Ellis,morgan.ellis@example.invalid,Information owner,2027-01-01T00:00:00Z,Planned,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-015,GRC_REGISTER,A-013,,,,Information owner,2026-12-01T12:00:00Z,Unassigned,2026-12-01T12:00:00Z,No information owner is assigned to A-013 as of 2026-12-01T12:00:00Z.

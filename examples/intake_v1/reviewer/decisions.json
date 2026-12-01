@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "human_authored": true,
+  "authorship_note": "Operator decisions authored by Will Ellison in Instruction 4; transcribed into this file by the assistant. Synthetic exercise only, not a production authorization.",
+  "version": "intake-decisions-draft-0.1",
+  "decisions": [
+    {
+      "id": "D1",
+      "decision_text": "An owner is eligible if they are an active employee, have an explicit information-owner assignment, and currently belong to a recognized line of business. Commercial Banking and Retail Banking are recognized. This is a draft definition.",
+      "person": "Will Ellison",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "D2",
+      "decision_text": "An exact person ID may link records even when names or emails differ. A name or email alone may not. The directory is the source for people. The ownership register is the source for assignment. The inventory is the source for which assets exist. Disagreements between sources go to needs_review.",
+      "person": "Will Ellison",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "D3",
+      "decision_text": "Will confirms the Sofia Alvares match to P-003. P-999 stays unresolved.",
+      "person": "Will Ellison",
+      "date": "2026-12-01",
+      "identity_confirmation_scope": {
+        "organization_id": "DEMO-BANK",
+        "ownership_row_id": "OWN-003",
+        "directory_person_id": "P-003"
+      },
+      "scope_note": "This confirms this fixture match only; it is not a general name-matching rule."
+    }
+  ]
+}

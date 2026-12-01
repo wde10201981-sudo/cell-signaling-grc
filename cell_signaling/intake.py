@@ -38,6 +38,33 @@ def run_intake(root):
     return assess(*load_inputs(root))
 
 
+def _input_failure(exports, decision_document, rule, hashes, reviews, mismatches, raw, exc):
+    """Return an unusable parse/contract failure without losing byte diagnostics."""
+    return {
+        'synthetic': True,
+        'processing_status': 'review_hash_mismatch' if mismatches else 'input_invalid',
+        'hash_mismatches': mismatches,
+        'assessment_usable': False,
+        'source_hashes': hashes,
+        'file_review': reviews,
+        'raw_exports': raw,
+        'decision_snapshot': json.loads(canonical(decision_document)),
+        'rule_snapshot': json.loads(canonical(rule)),
+        'parse_error': {
+            'stage': 'csv_parse_or_contract',
+            'type': type(exc).__name__,
+            'message': str(exc),
+        },
+        'packet': None,
+        'evaluator_result': None,
+        'assets': [],
+        'limitations': [
+            'Input parsing or contract validation failed; no assessment result is usable.',
+            'Raw-byte hashes are retained for audit; a hash mismatch withdraws the corresponding D5 review.',
+        ],
+    }
+
+
 def assess(exports, decision_document, rule):
     """Return normalized packet, unchanged-evaluator result, holds and provenance.
 
@@ -77,24 +104,42 @@ def assess(exports, decision_document, rule):
     for name, actual in sorted(hashes.items()):
         expected = d5.get('file_sha256', {}).get(name)
         if expected is not None and actual != expected:
-            hash_mismatches.append({'file': name, 'expected_sha256': expected, 'actual_sha256': actual,
-                                    'message': 'D5 review hash mismatch for ' + name + ': expected ' + expected + '; actual ' + actual + '. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.'})
-    raw = {name: data.decode('utf-8') for name, data in sorted(exports.items())}
+            hash_mismatches.append({
+                'file': name,
+                'expected_sha256': expected,
+                'actual_sha256': actual,
+                'message': ('D5 review hash mismatch for ' + name + ': expected ' + expected +
+                            '; actual ' + actual + '. Review withdrawn. Git line-ending conversion '
+                            '(LF/CRLF) is a possible cause; content edits are another. Restore the '
+                            'reviewed bytes or obtain a new review; do not replace the expected hash '
+                            'to bypass review.'),
+            })
+
+    raw = {}
     rows, provenance = {}, []
-    for name in (INVENTORY, OWNERS, DIRECTORY):
-        reader = csv.DictReader(io.StringIO(raw[name]))
-        if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
-            raise ValueError('Missing or duplicate CSV columns: ' + name)
-        entries = list(reader)
-        if any(None in r or None in r.values() for r in entries):
-            raise ValueError('Malformed CSV row: ' + name)
-        if len({r['row_id'] for r in entries}) != len(entries):
-            raise ValueError('Duplicate source row ID: ' + name)
-        rows[name] = entries
-    orgs = {r['organization_id'] for records in rows.values() for r in records}
-    if len(orgs) != 1:
-        raise ValueError('Mixed organizations require separate intake runs')
-    org = next(iter(orgs))
+    try:
+        raw = {name: data.decode('utf-8') for name, data in sorted(exports.items())}
+        for name in (INVENTORY, OWNERS, DIRECTORY):
+            reader = csv.DictReader(io.StringIO(raw[name]))
+            if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames):
+                raise ValueError('Missing or duplicate CSV columns: ' + name)
+            entries = list(reader)
+            if any(None in r or None in r.values() for r in entries):
+                raise ValueError('Malformed CSV row: ' + name)
+            if len({r['row_id'] for r in entries}) != len(entries):
+                raise ValueError('Duplicate source row ID: ' + name)
+            rows[name] = entries
+        orgs = {r['organization_id'] for records in rows.values() for r in records}
+        if len(orgs) != 1:
+            raise ValueError('Mixed organizations require separate intake runs')
+        org = next(iter(orgs))
+    except (UnicodeDecodeError, csv.Error, ValueError, KeyError, TypeError) as exc:
+        # Preserve the historical exception behavior for parse-only failures, but
+        # never let malformed bytes discard integrity diagnostics already computed.
+        if hash_mismatches:
+            return _input_failure(exports, decision_document, rule, hashes, reviews,
+                                  hash_mismatches, raw, exc)
+        raise
 
     def timing(name, r):
         start_field = {INVENTORY: 'snapshot_at', OWNERS: 'assigned_at', DIRECTORY: 'effective_from'}[name]

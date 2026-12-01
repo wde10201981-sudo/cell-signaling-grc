@@ -134,12 +134,8 @@ def assess(exports, decision_document, rule):
             raise ValueError('Mixed organizations require separate intake runs')
         org = next(iter(orgs))
     except (UnicodeDecodeError, csv.Error, ValueError, KeyError, TypeError) as exc:
-        # Preserve the historical exception behavior for parse-only failures, but
-        # never let malformed bytes discard integrity diagnostics already computed.
-        if hash_mismatches:
-            return _input_failure(exports, decision_document, rule, hashes, reviews,
-                                  hash_mismatches, raw, exc)
-        raise
+        return _input_failure(exports, decision_document, rule, hashes, reviews,
+                              hash_mismatches, raw, exc)
 
     def timing(name, r):
         start_field = {INVENTORY: 'snapshot_at', OWNERS: 'assigned_at', DIRECTORY: 'effective_from'}[name]

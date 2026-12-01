@@ -1,5 +1,6 @@
 """Run synthetic intake; compare with the separately frozen reviewer key."""
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -30,7 +31,7 @@ def main():
         print('Assessment unusable: resolve integrity and input failures before interpreting coverage results.', file=sys.stderr)
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
-        raise SystemExit(2)
+        raise SystemExit(2 if mismatches else 1)
 
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
@@ -56,6 +57,4 @@ def main():
 
 
 if __name__ == '__main__':
-    # csv.Error is part of the CLI's parse-only failure boundary.
-    import csv
     main()

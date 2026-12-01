@@ -29,6 +29,13 @@ def hashes():
                 'rule.json': hashlib.sha256((ROOT / 'rule.json').read_bytes()).hexdigest()}
 
 
+def expected_exception_matches(exc, expected_name):
+    """Match expected built-in exception families, including subclasses."""
+    expected_type = getattr(__import__('builtins'), expected_name, None)
+    return (isinstance(expected_type, type) and issubclass(expected_type, BaseException)
+            and isinstance(exc, expected_type))
+
+
 def main():
     before = hashes()
     if before['reviewer/answer_key.json'] != FROZEN_KEY_SHA256:
@@ -82,7 +89,7 @@ def main():
                 result = run_intake(root)
             except Exception as exc:
                 variants.append({'id': kind, 'exception': type(exc).__name__, 'message': str(exc),
-                                 'match': spec.get('expected_exception') == type(exc).__name__})
+                                 'match': expected_exception_matches(exc, spec.get('expected_exception'))})
                 continue
             report = {'id': kind, 'processing_status': result['processing_status'],
                       'assessment_usable': result['assessment_usable']}

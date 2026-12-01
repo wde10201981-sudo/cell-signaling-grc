@@ -1,0 +1,21 @@
+{
+  "diagnostic_only_not_frozen_scored_case": true,
+  "valid_csv_one_byte_change": {
+    "processing_status": "review_hash_mismatch",
+    "assessment_usable": false,
+    "hash_mismatches": [
+      {
+        "file": "exports/asset_inventory.csv",
+        "expected_sha256": "f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a",
+        "actual_sha256": "3c2ad3e2b5934944fbeda68769aeb9c1b701d42c9f917fcfce96ee7d2e2caa8e",
+        "message": "D5 review hash mismatch for exports/asset_inventory.csv: expected f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a; actual 3c2ad3e2b5934944fbeda68769aeb9c1b701d42c9f917fcfce96ee7d2e2caa8e. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review."
+      }
+    ]
+  },
+  "ContractError_is_ValueError_subclass": true,
+  "malformed_csv_cli": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/workspace/scratch/21fdbefbd9b8/intake-unseen-review/cell_signaling/intake_demo.py\", line 44, in <module>\n    main()\n  File \"/workspace/scratch/21fdbefbd9b8/intake-unseen-review/cell_signaling/intake_demo.py\", line 14, in main\n    result = run_intake(args.root)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/21fdbefbd9b8/intake-unseen-review/cell_signaling/intake.py\", line 38, in run_intake\n    return assess(*load_inputs(root))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/21fdbefbd9b8/intake-unseen-review/cell_signaling/intake.py\", line 90, in assess\n    raise ValueError('Malformed CSV row: ' + name)\nValueError: Malformed CSV row: exports/asset_inventory.csv\n"
+  }
+}

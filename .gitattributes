@@ -1,0 +1,2 @@
+# Exact-byte review hashes: disable Git line-ending conversion in either direction.
+/examples/intake_v1/exports/** -text

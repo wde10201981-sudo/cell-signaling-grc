@@ -1,6 +1,7 @@
 """Run synthetic intake; compare with the separately frozen reviewer key."""
 import argparse
 import json
+import sys
 from pathlib import Path
 from .intake import run_intake
 
@@ -11,6 +12,13 @@ def main():
     parser.add_argument('--json', action='store_true', help='Print the full audit output instead of the comparison table')
     args = parser.parse_args()
     result = run_intake(args.root)
+    if result['hash_mismatches']:
+        for diagnostic in result['hash_mismatches']:
+            print(diagnostic['message'], file=sys.stderr)
+        print('Assessment unusable: resolve review hash mismatches before interpreting coverage results.', file=sys.stderr)
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        raise SystemExit(2)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return

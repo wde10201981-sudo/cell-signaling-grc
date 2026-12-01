@@ -1,0 +1,268 @@
+2/2 Challenging the proposal against the original sources...
+2/2 Challenging the proposal against the original sources...
+2/2 Challenging the proposal against the original sources...
+2/2 Challenging the proposal against the original sources...
+2/2 Challenging the proposal against the original sources...
+2/2 Challenging the proposal against the original sources...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+Extracting one selected case with the frozen instructions...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+2/2 Challenging the proposal against the original sources...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/2 Assessing the synthetic requirement locally...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+1/5 Extracting review completion evidence...
+2/5 Extracting review completion evidence...
+3/5 Extracting review completion evidence...
+4/5 Extracting review completion evidence...
+5/5 Extracting review completion evidence...
+test_approval_field_not_accepted_from_model (test_assessment_contract.AssessmentContractTests.test_approval_field_not_accepted_from_model) ... ok
+test_challenge_disagreement_or_uncertainty_routes_follow_up (test_assessment_contract.AssessmentContractTests.test_challenge_disagreement_or_uncertainty_routes_follow_up) ... ok
+test_cloud_evidence_cannot_support_on_premises (test_assessment_contract.AssessmentContractTests.test_cloud_evidence_cannot_support_on_premises) ... ok
+test_conflict_needs_multiple_sources (test_assessment_contract.AssessmentContractTests.test_conflict_needs_multiple_sources) ... ok
+test_cross_organization_duplicate_revision_and_missing_layer_rejected (test_assessment_contract.AssessmentContractTests.test_cross_organization_duplicate_revision_and_missing_layer_rejected) ... ok
+test_four_authored_cases_validate_without_claiming_model_accuracy (test_assessment_contract.AssessmentContractTests.test_four_authored_cases_validate_without_claiming_model_accuracy) ... ok
+test_future_receipt_rejected_before_agent_runs (test_assessment_contract.AssessmentContractTests.test_future_receipt_rejected_before_agent_runs) ... ok
+test_incomplete_challenge_rejected (test_assessment_contract.AssessmentContractTests.test_incomplete_challenge_rejected) ... ok
+test_input_and_proposal_are_isolated_from_adapter_mutation (test_assessment_contract.AssessmentContractTests.test_input_and_proposal_are_isolated_from_adapter_mutation) ... ok
+test_mid_run_source_change_supersedes_result (test_assessment_contract.AssessmentContractTests.test_mid_run_source_change_supersedes_result) ... ok
+test_missing_evidence_is_valid_abstention_not_failure (test_assessment_contract.AssessmentContractTests.test_missing_evidence_is_valid_abstention_not_failure) ... ok
+test_scope_omission_and_duplicate_rows_rejected (test_assessment_contract.AssessmentContractTests.test_scope_omission_and_duplicate_rows_rejected) ... ok
+test_stale_input_hash_rejected (test_assessment_contract.AssessmentContractTests.test_stale_input_hash_rejected) ... ok
+test_timeout_and_malformed_output_do_not_become_coverage_judgment (test_assessment_contract.AssessmentContractTests.test_timeout_and_malformed_output_do_not_become_coverage_judgment) ... ok
+test_withdrawn_sources_cannot_support_current_assessment (test_assessment_contract.AssessmentContractTests.test_withdrawn_sources_cannot_support_current_assessment) ... ok
+test_wrong_quote_and_unknown_citation_rejected (test_assessment_contract.AssessmentContractTests.test_wrong_quote_and_unknown_citation_rejected) ... ok
+test_business_line_difference_is_not_detected_by_assignment_pattern (test_assignment_reuse.AssignmentReuseTests.test_business_line_difference_is_not_detected_by_assignment_pattern) ... ok
+test_business_line_fields_cannot_be_silently_discarded (test_assignment_reuse.AssignmentReuseTests.test_business_line_fields_cannot_be_silently_discarded) ... ok
+test_native_asset_contract_is_not_currently_accepted (test_assignment_reuse.AssignmentReuseTests.test_native_asset_contract_is_not_currently_accepted) ... ok
+test_ten_assignment_facets_match_without_changing_evaluator (test_assignment_reuse.AssignmentReuseTests.test_ten_assignment_facets_match_without_changing_evaluator) ... ok
+test_direct_relationship_traversal_is_bidirectional (test_cell_signaling.CellModelTests.test_direct_relationship_traversal_is_bidirectional) ... ok
+test_invalid_layer_is_rejected (test_cell_signaling.CellModelTests.test_invalid_layer_is_rejected) ... ok
+test_links_require_records_to_exist (test_cell_signaling.CellModelTests.test_links_require_records_to_exist) ... ok
+test_records_are_layered_inside_one_cell (test_cell_signaling.CellModelTests.test_records_are_layered_inside_one_cell) ... ok
+test_duplicate_signal_id_is_rejected (test_cell_signaling.SignalEngineTests.test_duplicate_signal_id_is_rejected) ... ok
+test_event_loop_is_bounded (test_cell_signaling.SignalEngineTests.test_event_loop_is_bounded) ... ok
+test_requirement_change_routes_impact_signal_and_records_history (test_cell_signaling.SignalEngineTests.test_requirement_change_routes_impact_signal_and_records_history) ... ok
+test_unknown_requirement_fails_closed (test_cell_signaling.SignalEngineTests.test_unknown_requirement_fails_closed) ... ok
+test_all_packets_and_proposals_validate_structurally (test_challenger_probe.ChallengerProbeTests.test_all_packets_and_proposals_validate_structurally) ... ok
+test_exactly_three_challenges_without_answer_key_or_case_ids (test_challenger_probe.ChallengerProbeTests.test_exactly_three_challenges_without_answer_key_or_case_ids) ... ok
+test_postflight_failure_is_not_completed (test_challenger_probe.ChallengerProbeTests.test_postflight_failure_is_not_completed) ... ok
+test_cross_population_support_still_rejected_even_for_abstention (test_citation_scope.CitationScopeTests.test_cross_population_support_still_rejected_even_for_abstention) ... ok
+test_explicit_schema_covers_both_citation_purposes (test_citation_scope.CitationScopeTests.test_explicit_schema_covers_both_citation_purposes) ... ok
+test_limitation_cannot_cite_generic_description_instead_of_scope (test_citation_scope.CitationScopeTests.test_limitation_cannot_cite_generic_description_instead_of_scope) ... ok
+test_limitation_cannot_use_withdrawn_source (test_citation_scope.CitationScopeTests.test_limitation_cannot_use_withdrawn_source) ... ok
+test_old_contract_and_ambiguous_old_citation_not_silently_upgraded (test_citation_scope.CitationScopeTests.test_old_contract_and_ambiguous_old_citation_not_silently_upgraded) ... ok
+test_population_field_requires_complete_exact_array (test_citation_scope.CitationScopeTests.test_population_field_requires_complete_exact_array) ... ok
+test_population_metadata_alone_cannot_establish_execution (test_citation_scope.CitationScopeTests.test_population_metadata_alone_cannot_establish_execution) ... ok
+test_scope_exclusion_explains_abstention_and_reaches_challenge (test_citation_scope.CitationScopeTests.test_scope_exclusion_explains_abstention_and_reaches_challenge) ... ok
+test_scope_limitation_never_establishes_positive_or_adverse_judgment (test_citation_scope.CitationScopeTests.test_scope_limitation_never_establishes_positive_or_adverse_judgment) ... ok
+test_source_that_includes_population_is_not_scope_exclusion (test_citation_scope.CitationScopeTests.test_source_that_includes_population_is_not_scope_exclusion) ... ok
+test_two_fields_of_one_source_do_not_establish_conflict (test_citation_scope.CitationScopeTests.test_two_fields_of_one_source_do_not_establish_conflict) ... ok
+test_unknown_purpose_and_field_fail_closed (test_citation_scope.CitationScopeTests.test_unknown_purpose_and_field_fail_closed) ... ok
+test_conflicting_execution_accounts_require_review (test_coverage.CoverageTests.test_conflicting_execution_accounts_require_review) ... ok
+test_duplicate_delivery_idempotent_and_changed_content_rejected (test_coverage.CoverageTests.test_duplicate_delivery_idempotent_and_changed_content_rejected) ... ok
+test_evidence_not_received_yet_is_not_used (test_coverage.CoverageTests.test_evidence_not_received_yet_is_not_used) ... ok
+test_invalid_dates_and_mutable_populations_rejected (test_coverage.CoverageTests.test_invalid_dates_and_mutable_populations_rejected) ... ok
+test_late_arrival_is_not_late_execution_and_scope_is_preserved (test_coverage.CoverageTests.test_late_arrival_is_not_late_execution_and_scope_is_preserved) ... ok
+test_late_execution_remains_late (test_coverage.CoverageTests.test_late_execution_remains_late) ... ok
+test_missing_evidence_does_not_assert_failure (test_coverage.CoverageTests.test_missing_evidence_does_not_assert_failure) ... ok
+test_new_evidence_invalidates_prior_assessment (test_coverage.CoverageTests.test_new_evidence_invalidates_prior_assessment) ... ok
+test_outage_preserves_historical_support_without_fake_reply (test_coverage.CoverageTests.test_outage_preserves_historical_support_without_fake_reply) ... ok
+test_revision_cannot_be_overwritten (test_coverage.CoverageTests.test_revision_cannot_be_overwritten) ... ok
+test_scope_and_tenant_violations_rejected_without_history (test_coverage.CoverageTests.test_scope_and_tenant_violations_rejected_without_history) ... ok
+test_withdrawal_does_not_invalidate_unrelated_assessment (test_coverage.CoverageTests.test_withdrawal_does_not_invalidate_unrelated_assessment) ... ok
+test_withdrawal_invalidates_dependents_preserves_history_and_no_resurrection (test_coverage.CoverageTests.test_withdrawal_invalidates_dependents_preserves_history_and_no_resurrection) ... ok
+test_wrong_period_and_revision_do_not_support_claim (test_coverage.CoverageTests.test_wrong_period_and_revision_do_not_support_claim) ... ok
+test_ambiguity_straddles_deadline (test_date_evidence.DateEvidenceTests.test_ambiguity_straddles_deadline) ... ok
+test_ambiguous_but_both_before_deadline (test_date_evidence.DateEvidenceTests.test_ambiguous_but_both_before_deadline) ... ok
+test_ambiguous_but_both_late_preserves_original (test_date_evidence.DateEvidenceTests.test_ambiguous_but_both_late_preserves_original) ... ok
+test_calendar_disambiguation_and_leap_year (test_date_evidence.DateEvidenceTests.test_calendar_disambiguation_and_leap_year) ... ok
+test_convention_requires_provenance (test_date_evidence.DateEvidenceTests.test_convention_requires_provenance) ... ok
+test_exact_date_and_deadline_equality (test_date_evidence.DateEvidenceTests.test_exact_date_and_deadline_equality) ... ok
+test_missing_invalid_and_unsupported_abstain (test_date_evidence.DateEvidenceTests.test_missing_invalid_and_unsupported_abstain) ... ok
+test_original_quote_enforced (test_date_evidence.DateEvidenceTests.test_original_quote_enforced) ... ok
+test_canonical_encoding_is_repeatable_and_binds_exact_text (test_definition_binding.DefinitionBindingTests.test_canonical_encoding_is_repeatable_and_binds_exact_text) ... ok
+test_description_only_change_invalidates_positive_and_negative_evidence (test_definition_binding.DefinitionBindingTests.test_description_only_change_invalidates_positive_and_negative_evidence) ... ok
+test_different_criterion_fingerprint_is_unused (test_definition_binding.DefinitionBindingTests.test_different_criterion_fingerprint_is_unused) ... ok
+test_evaluate_does_not_mutate_rule_or_stamp_missing_evidence (test_definition_binding.DefinitionBindingTests.test_evaluate_does_not_mutate_rule_or_stamp_missing_evidence) ... ok
+test_matching_fingerprint_preserves_all_six_results (test_definition_binding.DefinitionBindingTests.test_matching_fingerprint_preserves_all_six_results) ... ok
+test_missing_fingerprint_is_unused_not_processing_failure (test_definition_binding.DefinitionBindingTests.test_missing_fingerprint_is_unused_not_processing_failure) ... ok
+test_null_empty_or_wrong_hash_is_unused (test_definition_binding.DefinitionBindingTests.test_null_empty_or_wrong_hash_is_unused) ... ok
+test_recomputed_criterion_hash_does_not_relabel_old_evidence (test_definition_binding.DefinitionBindingTests.test_recomputed_criterion_hash_does_not_relabel_old_evidence) ... ok
+test_reference_only_change_invalidates_positive_and_negative_evidence (test_definition_binding.DefinitionBindingTests.test_reference_only_change_invalidates_positive_and_negative_evidence) ... ok
+test_report_reproduction_description_and_reference_change (test_definition_binding.DefinitionBindingTests.test_report_reproduction_description_and_reference_change) ... ok
+test_stale_criterion_hash_cannot_accept_evidence_even_with_fresh_evidence_hash (test_definition_binding.DefinitionBindingTests.test_stale_criterion_hash_cannot_accept_evidence_even_with_fresh_evidence_hash) ... ok
+test_test_conditions_change_invalidates_old_evidence (test_definition_binding.DefinitionBindingTests.test_test_conditions_change_invalidates_old_evidence) ... ok
+test_wrong_fingerprint_does_not_create_a_false_conflict (test_definition_binding.DefinitionBindingTests.test_wrong_fingerprint_does_not_create_a_false_conflict) ... ok
+test_bounded_requests_exclude_answers (test_extraction.ExtractionTests.test_bounded_requests_exclude_answers) ... ok
+test_five_rule_outcomes (test_extraction.ExtractionTests.test_five_rule_outcomes) ... ok
+test_missing_quote_and_invented_date_rejected (test_extraction.ExtractionTests.test_missing_quote_and_invented_date_rejected) ... ok
+test_not_stated_accepts_exact_quote_without_changing_judgment (test_extraction.ExtractionTests.test_not_stated_accepts_exact_quote_without_changing_judgment) ... ok
+test_not_stated_rejects_invented_nontext_and_wrong_source_quotes (test_extraction.ExtractionTests.test_not_stated_rejects_invented_nontext_and_wrong_source_quotes) ... ok
+test_omitted_duplicate_and_unknown_sources_rejected (test_extraction.ExtractionTests.test_omitted_duplicate_and_unknown_sources_rejected) ... ok
+test_postflight_failure_marks_all_diagnostic (test_extraction.ExtractionTests.test_postflight_failure_marks_all_diagnostic) ... ok
+test_snapshot_and_not_stated_date_rejected (test_extraction.ExtractionTests.test_snapshot_and_not_stated_date_rejected) ... ok
+test_source_scope_rejected (test_extraction.ExtractionTests.test_source_scope_rejected) ... ok
+test_unknown_completion_date_abstains (test_extraction.ExtractionTests.test_unknown_completion_date_abstains) ... ok
+test_changed_baseline_rejected_and_windows_line_endings_supported (test_extraction_variants.ExtractionVariantTests.test_changed_baseline_rejected_and_windows_line_endings_supported) ... ok
+test_frozen_baseline_matches (test_extraction_variants.ExtractionVariantTests.test_frozen_baseline_matches) ... ok
+test_requests_use_new_inputs_without_reviewer_answers (test_extraction_variants.ExtractionVariantTests.test_requests_use_new_inputs_without_reviewer_answers) ... ok
+test_single_case_failure_remains_diagnostic (test_extraction_variants.ExtractionVariantTests.test_single_case_failure_remains_diagnostic) ... ok
+test_single_case_request_matches_frozen_batch (test_extraction_variants.ExtractionVariantTests.test_single_case_request_matches_frozen_batch) ... ok
+test_all_fourteen_match_frozen_answer_key (test_intake.IntakeTests.test_all_fourteen_match_frozen_answer_key) ... FAIL
+test_completeness_removal_prevents_all_ineligible_gap (test_intake.IntakeTests.test_completeness_removal_prevents_all_ineligible_gap) ... ok
+test_definition_change_without_new_rule_is_rejected (test_intake.IntakeTests.test_definition_change_without_new_rule_is_rejected) ... ok
+test_duplicate_source_ids_rejected (test_intake.IntakeTests.test_duplicate_source_ids_rejected) ... ok
+test_forged_reviewed_export_field_cannot_grant_review (test_intake.IntakeTests.test_forged_reviewed_export_field_cannot_grant_review) ... ok
+test_injection_present_absent_same_assessment (test_intake.IntakeTests.test_injection_present_absent_same_assessment) ... ok
+test_missing_authority_decision_cannot_establish_coverage (test_intake.IntakeTests.test_missing_authority_decision_cannot_establish_coverage) ... ok
+test_missing_review_decision_grants_no_review (test_intake.IntakeTests.test_missing_review_decision_grants_no_review) ... ok
+test_name_and_email_alone_never_link (test_intake.IntakeTests.test_name_and_email_alone_never_link) ... FAIL
+test_one_byte_change_withdraws_file_review (test_intake.IntakeTests.test_one_byte_change_withdraws_file_review) ... ok
+test_original_bytes_and_arguments_unchanged (test_intake.IntakeTests.test_original_bytes_and_arguments_unchanged) ... ok
+test_removing_sofia_confirmation_reduces_certainty (test_intake.IntakeTests.test_removing_sofia_confirmation_reduces_certainty) ... FAIL
+test_repeat_is_byte_identical (test_intake.IntakeTests.test_repeat_is_byte_identical) ... ok
+test_review_does_not_resolve_conflict_or_unknown_identity (test_intake.IntakeTests.test_review_does_not_resolve_conflict_or_unknown_identity) ... FAIL
+test_times_and_provenance_follow_decisions (test_intake.IntakeTests.test_times_and_provenance_follow_decisions) ... ok
+test_description_and_conditions_match_operator_d7 (test_intake_rule.IntakeRuleTests.test_description_and_conditions_match_operator_d7) ... ok
+test_each_d7_condition_change_changes_fingerprint (test_intake_rule.IntakeRuleTests.test_each_d7_condition_change_changes_fingerprint) ... ok
+test_recognized_list_change_changes_fingerprint (test_intake_rule.IntakeRuleTests.test_recognized_list_change_changes_fingerprint) ... ok
+test_stored_fingerprint_uses_existing_implementation (test_intake_rule.IntakeRuleTests.test_stored_fingerprint_uses_existing_implementation) ... ok
+test_duplicate_keys_nonfinite_and_nonjson_rejected (test_local_ollama.LocalOllamaTests.test_duplicate_keys_nonfinite_and_nonjson_rejected) ... ok
+test_failure_becomes_processing_failure_not_coverage (test_local_ollama.LocalOllamaTests.test_failure_becomes_processing_failure_not_coverage) ... ok
+test_no_answer_leakage_and_local_request_settings (test_local_ollama.LocalOllamaTests.test_no_answer_leakage_and_local_request_settings) ... ok
+test_no_preflight_no_generation (test_local_ollama.LocalOllamaTests.test_no_preflight_no_generation) ... ok
+test_no_redirect_or_unapproved_endpoint (test_local_ollama.LocalOllamaTests.test_no_redirect_or_unapproved_endpoint) ... ok
+test_nonobject_final_answer_rejected (test_local_ollama.LocalOllamaTests.test_nonobject_final_answer_rejected) ... ok
+test_proxy_disabled_and_numeric_loopback_used (test_local_ollama.LocalOllamaTests.test_proxy_disabled_and_numeric_loopback_used) ... ok
+test_remote_model_and_missing_model_rejected (test_local_ollama.LocalOllamaTests.test_remote_model_and_missing_model_rejected) ... ok
+test_request_size_bounded_before_transport (test_local_ollama.LocalOllamaTests.test_request_size_bounded_before_transport) ... ok
+test_run_memory_preserves_distinct_snapshots_without_overwrite (test_local_ollama.LocalOllamaTests.test_run_memory_preserves_distinct_snapshots_without_overwrite) ... ok
+test_successful_mock_two_role_flow_is_not_model_evaluation (test_local_ollama.LocalOllamaTests.test_successful_mock_two_role_flow_is_not_model_evaluation) ... ok
+test_tool_requests_and_context_overflow_rejected (test_local_ollama.LocalOllamaTests.test_tool_requests_and_context_overflow_rejected) ... ok
+test_truncated_and_thinking_only_outputs_rejected_with_diagnostics (test_local_ollama.LocalOllamaTests.test_truncated_and_thinking_only_outputs_rejected_with_diagnostics) ... ok
+test_initial_preflight_failure_saves_diagnostic_and_reports_path (test_protocol_identity.ProtocolIdentityTests.test_initial_preflight_failure_saves_diagnostic_and_reports_path) ... ok
+test_malformed_preflight_is_typed_failure_not_attribute_error (test_protocol_identity.ProtocolIdentityTests.test_malformed_preflight_is_typed_failure_not_attribute_error) ... ok
+test_postrun_preflight_failure_saves_failed_record_and_reports_path (test_protocol_identity.ProtocolIdentityTests.test_postrun_preflight_failure_saves_failed_record_and_reports_path) ... ok
+test_wrong_response_model_rejected_and_observed_model_retained (test_protocol_identity.ProtocolIdentityTests.test_wrong_response_model_rejected_and_observed_model_retained) ... ok
+test_wrong_response_role_rejected_and_observed_role_retained (test_protocol_identity.ProtocolIdentityTests.test_wrong_response_role_rejected_and_observed_role_retained) ... ok
+test_affiliation_difference_now_matters (test_qualified_assignment.QualifiedAssignmentTests.test_affiliation_difference_now_matters) ... ok
+test_all_ineligible_vs_partly_unknown (test_qualified_assignment.QualifiedAssignmentTests.test_all_ineligible_vs_partly_unknown) ... ok
+test_complete_owner_list_requires_reference (test_qualified_assignment.QualifiedAssignmentTests.test_complete_owner_list_requires_reference) ... ok
+test_criterion_change_invalidates_old_assessment (test_qualified_assignment.QualifiedAssignmentTests.test_criterion_change_invalidates_old_assessment) ... ok
+test_demo_composition (test_qualified_assignment.QualifiedAssignmentTests.test_demo_composition) ... ok
+test_eligibility_for_unassigned_party_is_not_coverage (test_qualified_assignment.QualifiedAssignmentTests.test_eligibility_for_unassigned_party_is_not_coverage) ... ok
+test_existing_cell_record_contract (test_qualified_assignment.QualifiedAssignmentTests.test_existing_cell_record_contract) ... ok
+test_explicit_no_assignment_and_conflicting_assignment (test_qualified_assignment.QualifiedAssignmentTests.test_explicit_no_assignment_and_conflicting_assignment) ... ok
+test_full_population_and_empty_inventory (test_qualified_assignment.QualifiedAssignmentTests.test_full_population_and_empty_inventory) ... ok
+test_ineligible_does_not_mean_no_other_eligible_owner (test_qualified_assignment.QualifiedAssignmentTests.test_ineligible_does_not_mean_no_other_eligible_owner) ... ok
+test_malformed_inputs_fail_without_coverage_decision (test_qualified_assignment.QualifiedAssignmentTests.test_malformed_inputs_fail_without_coverage_decision) ... ok
+test_multiple_parties_at_least_one_and_conflict_precedence (test_qualified_assignment.QualifiedAssignmentTests.test_multiple_parties_at_least_one_and_conflict_precedence) ... ok
+test_negative_requires_authority_and_conflict_stays_visible (test_qualified_assignment.QualifiedAssignmentTests.test_negative_requires_authority_and_conflict_stays_visible) ... ok
+test_scope_type_collision_does_not_transfer (test_qualified_assignment.QualifiedAssignmentTests.test_scope_type_collision_does_not_transfer) ... ok
+test_snapshot_changes_and_result_integrity (test_qualified_assignment.QualifiedAssignmentTests.test_snapshot_changes_and_result_integrity) ... ok
+test_source_instructions_do_not_execute_or_create_eligibility (test_qualified_assignment.QualifiedAssignmentTests.test_source_instructions_do_not_execute_or_create_eligibility) ... ok
+test_unimplemented_quantifier_and_non_draft_rule_rejected (test_qualified_assignment.QualifiedAssignmentTests.test_unimplemented_quantifier_and_non_draft_rule_rejected) ... ok
+test_unknown_assignment_party_is_review_even_with_eligibility (test_qualified_assignment.QualifiedAssignmentTests.test_unknown_assignment_party_is_review_even_with_eligibility) ... ok
+test_unknown_not_treated_as_negative (test_qualified_assignment.QualifiedAssignmentTests.test_unknown_not_treated_as_negative) ... ok
+test_unreviewed_withdrawn_expired_future_evidence_excluded (test_qualified_assignment.QualifiedAssignmentTests.test_unreviewed_withdrawn_expired_future_evidence_excluded) ... ok
+test_wrong_subject_type_namespace_id_role_party_or_criterion_cannot_support (test_qualified_assignment.QualifiedAssignmentTests.test_wrong_subject_type_namespace_id_role_party_or_criterion_cannot_support) ... ok
+test_ambiguous_date_retained_and_late (test_raw_date_extraction.RawDateTests.test_ambiguous_date_retained_and_late) ... ok
+test_conflicting_sources_remain_review (test_raw_date_extraction.RawDateTests.test_conflicting_sources_remain_review) ... ok
+test_five_authored_results (test_raw_date_extraction.RawDateTests.test_five_authored_results) ... ok
+test_missing_invalid_and_out_of_period (test_raw_date_extraction.RawDateTests.test_missing_invalid_and_out_of_period) ... ok
+test_normalized_date_and_unsupported_fields_rejected (test_raw_date_extraction.RawDateTests.test_normalized_date_and_unsupported_fields_rejected) ... ok
+test_runner_protocol_and_postflight_failure (test_raw_date_extraction.RawDateTests.test_runner_protocol_and_postflight_failure) ... ok
+test_straddling_deadline_remains_unknown (test_raw_date_extraction.RawDateTests.test_straddling_deadline_remains_unknown) ... ok
+test_wrong_source_quote_scope_hash_and_duplicate_rejected (test_raw_date_extraction.RawDateTests.test_wrong_source_quote_scope_hash_and_duplicate_rejected) ... ok
+test_complete_inventory_is_needed_and_empty_is_not_pass (test_responsibility_assignment.AssignmentTests.test_complete_inventory_is_needed_and_empty_is_not_pass) ... ok
+test_completeness_without_reconciliation_rejected (test_responsibility_assignment.AssignmentTests.test_completeness_without_reconciliation_rejected) ... ok
+test_employee_and_group_assignments (test_responsibility_assignment.AssignmentTests.test_employee_and_group_assignments) ... ok
+test_example_separates_four_outcomes_and_scope (test_responsibility_assignment.AssignmentTests.test_example_separates_four_outcomes_and_scope) ... ok
+test_explicit_absence_requires_authority_but_conflict_does_not (test_responsibility_assignment.AssignmentTests.test_explicit_absence_requires_authority_but_conflict_does_not) ... ok
+test_input_errors_are_not_coverage_failures (test_responsibility_assignment.AssignmentTests.test_input_errors_are_not_coverage_failures) ... ok
+test_missing_ownership_is_not_gap (test_responsibility_assignment.AssignmentTests.test_missing_ownership_is_not_gap) ... ok
+test_multiple_assigned_groups_are_not_conflict (test_responsibility_assignment.AssignmentTests.test_multiple_assigned_groups_are_not_conflict) ... ok
+test_result_uses_existing_cell_record_contract (test_responsibility_assignment.AssignmentTests.test_result_uses_existing_cell_record_contract) ... ok
+test_rule_change_invalidates_snapshot (test_responsibility_assignment.AssignmentTests.test_rule_change_invalidates_snapshot) ... ok
+test_rule_versions_and_draft_boundary (test_responsibility_assignment.AssignmentTests.test_rule_versions_and_draft_boundary) ... ok
+test_snapshot_retained_changes_and_tampering_detected (test_responsibility_assignment.AssignmentTests.test_snapshot_retained_changes_and_tampering_detected) ... ok
+test_source_instructions_are_not_executed (test_responsibility_assignment.AssignmentTests.test_source_instructions_are_not_executed) ... ok
+test_unresolved_party_requires_review (test_responsibility_assignment.AssignmentTests.test_unresolved_party_requires_review) ... ok
+test_unreviewed_withdrawn_expired_future_and_not_yet_received (test_responsibility_assignment.AssignmentTests.test_unreviewed_withdrawn_expired_future_and_not_yet_received) ... ok
+test_wrong_responsibility_cannot_support (test_responsibility_assignment.AssignmentTests.test_wrong_responsibility_cannot_support) ... ok
+
+======================================================================
+FAIL: test_all_fourteen_match_frozen_answer_key (test_intake.IntakeTests.test_all_fourteen_match_frozen_answer_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/intake-crlf-nh99dotf/repo/cell_signaling/test_intake.py", line 29, in test_all_fourteen_match_frozen_answer_key
+    self.assertEqual(self.outcomes(self.run_case()), expected)
+AssertionError: {'A-001': 'not_established', 'A-002': 'not_establish[335 chars]hed'} != {'A-001': 'supported', 'A-002': 'supported', 'A-003'[278 chars]gap'}
+Diff is 656 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_name_and_email_alone_never_link (test_intake.IntakeTests.test_name_and_email_alone_never_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/intake-crlf-nh99dotf/repo/cell_signaling/test_intake.py", line 35, in test_name_and_email_alone_never_link
+    self.assertTrue(any(l['classification'] == 'needs_ai' and not l['linked'] for l in a['links']))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_removing_sofia_confirmation_reduces_certainty (test_intake.IntakeTests.test_removing_sofia_confirmation_reduces_certainty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/intake-crlf-nh99dotf/repo/cell_signaling/test_intake.py", line 52, in test_removing_sofia_confirmation_reduces_certainty
+    self.assertEqual(self.outcomes(self.run_case())['A-003'], 'supported')
+AssertionError: 'not_established' != 'supported'
+- not_established
++ supported
+
+
+======================================================================
+FAIL: test_review_does_not_resolve_conflict_or_unknown_identity (test_intake.IntakeTests.test_review_does_not_resolve_conflict_or_unknown_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/intake-crlf-nh99dotf/repo/cell_signaling/test_intake.py", line 87, in test_review_does_not_resolve_conflict_or_unknown_identity
+    self.assertTrue(all(out['file_review'].values()))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 175 tests in 0.158s
+
+FAILED (failures=4)

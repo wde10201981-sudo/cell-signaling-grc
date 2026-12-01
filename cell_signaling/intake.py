@@ -73,6 +73,12 @@ def assess(exports, decision_document, rule):
     reviews = {name: bool(d5.get('grants', {}).get('reviewed') is True and
                           d5.get('file_sha256', {}).get(name) == value)
                for name, value in hashes.items()}
+    hash_mismatches = []
+    for name, actual in sorted(hashes.items()):
+        expected = d5.get('file_sha256', {}).get(name)
+        if expected is not None and actual != expected:
+            hash_mismatches.append({'file': name, 'expected_sha256': expected, 'actual_sha256': actual,
+                                    'message': 'D5 review hash mismatch for ' + name + ': expected ' + expected + '; actual ' + actual + '. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.'})
     raw = {name: data.decode('utf-8') for name, data in sorted(exports.items())}
     rows, provenance = {}, []
     for name in (INVENTORY, OWNERS, DIRECTORY):
@@ -230,7 +236,8 @@ def assess(exports, decision_document, rule):
     final = [{'asset_id': r['subject_id'], 'evaluator_result': r['whole_requirement'],
               'actual_result': 'needs_review' if holds[r['subject_id']] else r['whole_requirement'],
               'intake_holds': holds[r['subject_id']], 'links': links[r['subject_id']]} for r in result['rows']]
-    return {'synthetic': True, 'as_of': as_of, 'as_of_decision': 'D8',
+    return {'synthetic': True, 'processing_status': 'review_hash_mismatch' if hash_mismatches else 'completed',
+            'hash_mismatches': hash_mismatches, 'assessment_usable': not bool(hash_mismatches), 'as_of': as_of, 'as_of_decision': 'D8',
             'raw_exports': raw, 'source_hashes': hashes, 'file_review': reviews,
             'decision_snapshot': json.loads(canonical(decision_document)), 'rule_snapshot': json.loads(canonical(rule)),
             'records': provenance, 'derived_value_decisions': grants, 'packet': packet,

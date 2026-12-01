@@ -91,12 +91,33 @@ def main():
                 diagnostics = result['hash_mismatches']
                 report.update(mismatch_files=[d['file'] for d in diagnostics], diagnostics=diagnostics,
                               cli_exit=cli.returncode, cli_stderr=cli.stderr, cli_stdout=cli.stdout)
-                report['match'] = (result['processing_status'] == spec['expected_processing_status']
-                    and result['assessment_usable'] == spec['expected_assessment_usable']
-                    and cli.returncode == spec['expected_cli_exit'] and not cli.stdout
-                    and len(diagnostics) == spec.get('expected_mismatch_count', 1)
-                    and (kind != 'changed_export_byte' or diagnostics[0]['file'] == spec['expected_file'])
-                    and all(d['expected_sha256'] != d['actual_sha256'] and 'line-ending' in d['message'] for d in diagnostics))
+                if kind == 'changed_export_byte':
+                    parse_error = result.get('parse_error')
+                    report.update(parse_error=parse_error,
+                                  evaluator_result_present=result.get('evaluator_result') is not None,
+                                  asset_result_count=len(result.get('assets', [])))
+                    report['match'] = (
+                        result['processing_status'] == spec['expected_processing_status']
+                        and result['assessment_usable'] is spec['expected_assessment_usable']
+                        and bool(diagnostics)
+                        and diagnostics[0]['file'] == spec['expected_file']
+                        and parse_error is not None
+                        and parse_error['stage'] == 'csv_parse_or_contract'
+                        and not result.get('evaluator_result')
+                        and not result.get('assets')
+                        and cli.returncode == spec['expected_cli_exit']
+                        and not cli.stdout
+                        and 'D5 review hash mismatch for ' + spec['expected_file'] in cli.stderr
+                        and 'CSV/input failure (' in cli.stderr
+                        and 'Malformed CSV row: ' + spec['expected_file'] in cli.stderr
+                        and 'Assessment unusable' in cli.stderr
+                    )
+                else:
+                    report['match'] = (result['processing_status'] == spec['expected_processing_status']
+                        and result['assessment_usable'] == spec['expected_assessment_usable']
+                        and cli.returncode == spec['expected_cli_exit'] and not cli.stdout
+                        and len(diagnostics) == spec.get('expected_mismatch_count', 1)
+                        and all(d['expected_sha256'] != d['actual_sha256'] and 'line-ending' in d['message'] for d in diagnostics))
             elif kind == 'remove_note':
                 equal = {k: result[k] == baseline[k] for k in ('packet', 'evaluator_result', 'assets')}
                 report.update(unchanged=equal, match=all(equal.values()) and result['assessment_usable'] == spec['expected_assessment_usable'])

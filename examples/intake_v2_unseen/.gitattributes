@@ -1,2 +1,4 @@
-# Preserve exact review-bound bytes on every platform.
+# Preserve every byte included in the v2 fixture/review hashes across checkouts.
 exports/** -text
+reviewer/** -text
+rule.json -text

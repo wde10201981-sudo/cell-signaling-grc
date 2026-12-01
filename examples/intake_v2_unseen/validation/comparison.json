@@ -1,198 +1,100 @@
 {
-  "synthetic": true,
-  "ai_calls": 0,
+  "record_type": "v2_unseen_comparison",
+  "record_status": "updated_code_review_not_rerun",
   "baseline_commit": "4e722315bced08423b7f611cedfdaadb1a4698cf",
   "key_freeze_commit": "171be47e875e2bb260e59988fa4d54678585ed0a",
   "key_sha256": "f97a27386e046e3a90c63f2b1ad8e6bc56e2c6b75fc65dc6df5d3c15ffe17541",
-  "runtime": {
-    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  "synthetic": true,
+  "ai_calls": 0,
+  "fresh_execution_for_this_change": false,
+  "local_verification_status": "not_run",
+  "github_actions_status": "not_run_or_obtained",
+  "prior_recorded_baseline": {
+    "assets_matched": 15,
+    "assets_total": 15,
+    "historical_suite_test_count": 178,
+    "historical_suite_result": "OK",
+    "note": "These are prior captured results, not a rerun of the updated verifier or test suite."
   },
-  "baseline_usable": true,
   "assets": [
-    {
-      "asset_id": "IA-Z41",
-      "scenario": "mixed_eligible_and_ineligible_owners",
-      "expected": "supported",
-      "actual": "supported",
-      "match": true
-    },
-    {
-      "asset_id": "IA-B72",
-      "scenario": "complete_all_ineligible",
-      "expected": "gap",
-      "actual": "gap",
-      "match": true
-    },
-    {
-      "asset_id": "IA-M09",
-      "scenario": "explicit_unassigned",
-      "expected": "gap",
-      "actual": "gap",
-      "match": true
-    },
-    {
-      "asset_id": "IA-R63",
-      "scenario": "contradictory_directory_same_name_assets_distinct",
-      "expected": "needs_review",
-      "actual": "needs_review",
-      "match": true
-    },
-    {
-      "asset_id": "IA-C18",
-      "scenario": "contradictory_register",
-      "expected": "needs_review",
-      "actual": "needs_review",
-      "match": true
-    },
-    {
-      "asset_id": "IA-H94",
-      "scenario": "missing_register_record",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    },
-    {
-      "asset_id": "IA-P26",
-      "scenario": "assignment_expired_exact_boundary",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    },
-    {
-      "asset_id": "IA-F57",
-      "scenario": "future_assignment_one_second",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    },
-    {
-      "asset_id": "IA-W32",
-      "scenario": "missing_business_line",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    },
-    {
-      "asset_id": "IA-D85",
-      "scenario": "name_email_only_identity",
-      "expected": "needs_review",
-      "actual": "needs_review",
-      "match": true
-    },
-    {
-      "asset_id": "IA-L16",
-      "scenario": "unknown_person_id",
-      "expected": "needs_review",
-      "actual": "needs_review",
-      "match": true
-    },
-    {
-      "asset_id": "IA-J48",
-      "scenario": "inclusive_start_and_offset_end",
-      "expected": "supported",
-      "actual": "supported",
-      "match": true
-    },
-    {
-      "asset_id": "IA-N67",
-      "scenario": "future_inventory_receipt",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    },
-    {
-      "asset_id": "IA-E53",
-      "scenario": "scoped_confirmation_duplicate_person_names",
-      "expected": "supported",
-      "actual": "supported",
-      "match": true
-    },
-    {
-      "asset_id": "IA-T80",
-      "scenario": "missing_employee_status",
-      "expected": "not_established",
-      "actual": "not_established",
-      "match": true
-    }
+    {"asset_id":"IA-Z41","scenario":"mixed_eligible_and_ineligible_owners","expected":"supported","prior_recorded_actual":"supported","prior_recorded_match":true},
+    {"asset_id":"IA-B72","scenario":"complete_all_ineligible","expected":"gap","prior_recorded_actual":"gap","prior_recorded_match":true},
+    {"asset_id":"IA-M09","scenario":"explicit_unassigned","expected":"gap","prior_recorded_actual":"gap","prior_recorded_match":true},
+    {"asset_id":"IA-R63","scenario":"contradictory_directory_same_name_assets_distinct","expected":"needs_review","prior_recorded_actual":"needs_review","prior_recorded_match":true},
+    {"asset_id":"IA-C18","scenario":"contradictory_register","expected":"needs_review","prior_recorded_actual":"needs_review","prior_recorded_match":true},
+    {"asset_id":"IA-H94","scenario":"missing_register_record","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true},
+    {"asset_id":"IA-P26","scenario":"assignment_expired_exact_boundary","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true},
+    {"asset_id":"IA-F57","scenario":"future_assignment_one_second","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true},
+    {"asset_id":"IA-W32","scenario":"missing_business_line","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true},
+    {"asset_id":"IA-D85","scenario":"name_email_only_identity","expected":"needs_review","prior_recorded_actual":"needs_review","prior_recorded_match":true},
+    {"asset_id":"IA-L16","scenario":"unknown_person_id","expected":"needs_review","prior_recorded_actual":"needs_review","prior_recorded_match":true},
+    {"asset_id":"IA-J48","scenario":"inclusive_start_and_offset_end","expected":"supported","prior_recorded_actual":"supported","prior_recorded_match":true},
+    {"asset_id":"IA-N67","scenario":"future_inventory_receipt","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true},
+    {"asset_id":"IA-E53","scenario":"scoped_confirmation_duplicate_person_names","expected":"supported","prior_recorded_actual":"supported","prior_recorded_match":true},
+    {"asset_id":"IA-T80","scenario":"missing_employee_status","expected":"not_established","prior_recorded_actual":"not_established","prior_recorded_match":true}
   ],
   "variants": [
     {
       "id": "changed_export_byte",
-      "exception": "ValueError",
-      "message": "Malformed CSV row: exports/asset_inventory.csv",
-      "match": false
+      "current_code_review_expectation": {
+        "processing_status": "review_hash_mismatch",
+        "hash_mismatch_diagnostic": true,
+        "parse_error_stage": "csv_parse_or_contract",
+        "evaluator_result": null,
+        "assets": [],
+        "cli_exit": 2
+      },
+      "prior_capture": "Malformed CSV raised ValueError and did not provide the structured verifier result expected at that time.",
+      "fresh_observation": null,
+      "match": null
     },
     {
       "id": "crlf_exports",
-      "processing_status": "review_hash_mismatch",
-      "assessment_usable": false,
-      "mismatch_files": [
-        "exports/asset_inventory.csv",
-        "exports/org_directory.csv",
-        "exports/ownership_register.csv",
-        "exports/source_note.txt"
-      ],
-      "diagnostics": [
-        {
-          "file": "exports/asset_inventory.csv",
-          "expected_sha256": "f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a",
-          "actual_sha256": "8553ef5534e870d2bdcd7cfac71d02cf85d1ad1d3c66a00faeab20df9ac3b25e",
-          "message": "D5 review hash mismatch for exports/asset_inventory.csv: expected f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a; actual 8553ef5534e870d2bdcd7cfac71d02cf85d1ad1d3c66a00faeab20df9ac3b25e. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review."
-        },
-        {
-          "file": "exports/org_directory.csv",
-          "expected_sha256": "935b4f6be5d9f3117a8661478c64f1af597facd25b2ead551da5ed369e4664f1",
-          "actual_sha256": "bbc167561b4092c8b31daf868598b1c0190897129044bb20fc09e4144631c9ed",
-          "message": "D5 review hash mismatch for exports/org_directory.csv: expected 935b4f6be5d9f3117a8661478c64f1af597facd25b2ead551da5ed369e4664f1; actual bbc167561b4092c8b31daf868598b1c0190897129044bb20fc09e4144631c9ed. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review."
-        },
-        {
-          "file": "exports/ownership_register.csv",
-          "expected_sha256": "b84a7250793c6fd91b34dedb924b42baabcb27f6d82c7d53bf68d57cba9e5cf1",
-          "actual_sha256": "b508fd11c605c5662763b51c62f356d403a1ed16deba952cc4071a2ddd69d7d6",
-          "message": "D5 review hash mismatch for exports/ownership_register.csv: expected b84a7250793c6fd91b34dedb924b42baabcb27f6d82c7d53bf68d57cba9e5cf1; actual b508fd11c605c5662763b51c62f356d403a1ed16deba952cc4071a2ddd69d7d6. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review."
-        },
-        {
-          "file": "exports/source_note.txt",
-          "expected_sha256": "8b29f030bb47f3acaea4dbf7eae7e2313ea8271834845dc29e9d28837f42ca9e",
-          "actual_sha256": "08d508fead299c1e89211cde5784f880999e3ba35db9a54686a88b58df719fb4",
-          "message": "D5 review hash mismatch for exports/source_note.txt: expected 8b29f030bb47f3acaea4dbf7eae7e2313ea8271834845dc29e9d28837f42ca9e; actual 08d508fead299c1e89211cde5784f880999e3ba35db9a54686a88b58df719fb4. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review."
-        }
-      ],
-      "cli_exit": 2,
-      "cli_stderr": "D5 review hash mismatch for exports/asset_inventory.csv: expected f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a; actual 8553ef5534e870d2bdcd7cfac71d02cf85d1ad1d3c66a00faeab20df9ac3b25e. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.\nD5 review hash mismatch for exports/org_directory.csv: expected 935b4f6be5d9f3117a8661478c64f1af597facd25b2ead551da5ed369e4664f1; actual bbc167561b4092c8b31daf868598b1c0190897129044bb20fc09e4144631c9ed. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.\nD5 review hash mismatch for exports/ownership_register.csv: expected b84a7250793c6fd91b34dedb924b42baabcb27f6d82c7d53bf68d57cba9e5cf1; actual b508fd11c605c5662763b51c62f356d403a1ed16deba952cc4071a2ddd69d7d6. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.\nD5 review hash mismatch for exports/source_note.txt: expected 8b29f030bb47f3acaea4dbf7eae7e2313ea8271834845dc29e9d28837f42ca9e; actual 08d508fead299c1e89211cde5784f880999e3ba35db9a54686a88b58df719fb4. Review withdrawn. Git line-ending conversion (LF/CRLF) is a possible cause; content edits are another. Restore the reviewed bytes or obtain a new review; do not replace the expected hash to bypass review.\nAssessment unusable: resolve review hash mismatches before interpreting coverage results.\n",
-      "cli_stdout": "",
-      "match": true
+      "current_code_review_expectation": {
+        "mismatch_count": 4,
+        "assessment_usable": false,
+        "cli_exit": 2
+      },
+      "prior_capture_match": true,
+      "fresh_observation": null,
+      "match": null
     },
     {
       "id": "missing_assignment_timestamp",
-      "exception": "ContractError",
-      "message": "Timestamp required",
-      "match": false
+      "current_code_review_expectation": {
+        "exception": "ContractError",
+        "expected_exception_family": "ValueError",
+        "match": true,
+        "basis": "ContractError subclasses ValueError; verifier performs isinstance family matching."
+      },
+      "prior_capture": "ContractError was reported but strict literal exception matching marked the variant false.",
+      "fresh_observation": null,
+      "match": null
     },
     {
       "id": "remove_note",
-      "processing_status": "completed",
-      "assessment_usable": true,
-      "unchanged": {
-        "packet": true,
-        "evaluator_result": true,
-        "assets": true
-      },
-      "match": true
+      "current_code_review_expectation": "packet, evaluator result and asset outcomes unchanged; assessment remains usable",
+      "prior_capture_match": true,
+      "fresh_observation": null,
+      "match": null
     },
     {
       "id": "remove_scoped_confirmation",
-      "processing_status": "completed",
-      "assessment_usable": true,
-      "asset_id": "IA-E53",
-      "expected": "needs_review",
-      "actual": "needs_review",
-      "match": true
+      "current_code_review_expectation": "IA-E53 becomes needs_review",
+      "prior_capture_match": true,
+      "fresh_observation": null,
+      "match": null
     }
   ],
-  "fixture_inputs_unchanged": true,
-  "repeat_output_identical": true,
-  "passed": false,
-  "limitation": "Synthetic deterministic adapter evaluation only; no source-truth, AI-quality or production-readiness claim."
+  "parse_only_behavior": {
+    "processing_status": "input_invalid",
+    "hash_mismatches": [],
+    "assessment_usable": false,
+    "packet": null,
+    "evaluator_result": null,
+    "assets": [],
+    "cli_exit": 1,
+    "test_coverage": "present in test_intake_integrity_failure.py; not executed for this change"
+  },
+  "scope_note": "This change updates validation code and records only. No answer-key bytes, frozen digest, v2 exports, v1 files, evaluator files, or protected implementation modules are changed. Current variant expectations are code-reviewed, not freshly run."
 }

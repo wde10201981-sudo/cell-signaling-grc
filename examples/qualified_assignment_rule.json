@@ -1,0 +1,20 @@
+{
+  "id": "GW-REQ-INFORMATION-OWNER-001",
+  "version": "0.1",
+  "pattern": "qualified-assignment-0.1",
+  "source": {
+    "document": "Information-Security-Policy.docx",
+    "section": "4.0 / Information Classification and Handling",
+    "quote": "All information assets must have an information owner established within the lines of business.",
+    "sha256": "d87cd42c352005a4b26dbe8bbf77e318394d3630e561d40cf5c06d014177de3f"
+  },
+  "responsibility": "information_ownership",
+  "interpretation_status": "draft",
+  "owner_quantifier": "at_least_one",
+  "eligibility": {
+    "id": "information_owner_in_business_line",
+    "version": "draft-0.1",
+    "description": "Party is eligible to serve as information owner for this asset and is established within a recognized line of business.",
+    "definition_ref": "synthetic/owner-eligibility-definition/draft-0.1"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "organization": "DEMO",
+  "evaluation_time": "2026-11-30T18:00:00Z",
+  "expected_namespaces": [
+    "ASSET-REGISTER"
+  ],
+  "inventory": {
+    "complete": true,
+    "reconciled_namespaces": [
+      "ASSET-REGISTER"
+    ],
+    "source_ref": "synthetic/asset-reconciliation"
+  },
+  "subjects": [
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "business_line_owner",
+      "assignments_complete": true,
+      "assignment_inventory_ref": "synthetic/owner-register/business_line_owner"
+    },
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "non_business_line_owner",
+      "assignments_complete": true,
+      "assignment_inventory_ref": "synthetic/owner-register/non_business_line_owner"
+    },
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "missing_eligibility",
+      "assignments_complete": true,
+      "assignment_inventory_ref": "synthetic/owner-register/missing_eligibility"
+    },
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "conflicting_eligibility",
+      "assignments_complete": true,
+      "assignment_inventory_ref": "synthetic/owner-register/conflicting_eligibility"
+    },
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "no_assignment",
+      "assignments_complete": true,
+      "assignment_inventory_ref": "synthetic/owner-register/no_assignment"
+    },
+    {
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "incomplete_owner_list",
+      "assignments_complete": false,
+      "assignment_inventory_ref": "synthetic/owner-register/incomplete_owner_list"
+    }
+  ],
+  "parties": [
+    {
+      "id": "EMP-1",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-1"
+    },
+    {
+      "id": "EMP-2",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-2"
+    },
+    {
+      "id": "EMP-3",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-3"
+    },
+    {
+      "id": "EMP-4",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-4"
+    },
+    {
+      "id": "EMP-5",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-5"
+    },
+    {
+      "id": "EMP-6",
+      "kind": "employee",
+      "source_ref": "synthetic/directory/EMP-6"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ASSIGN-1",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "assigned",
+      "party_ids": [
+        "EMP-1"
+      ],
+      "source_ref": "synthetic/assignments/1",
+      "source_text": "EMP-1 is assigned as information owner of business_line_owner.",
+      "quote": "EMP-1 is assigned as information owner of business_line_owner.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "business_line_owner"
+    },
+    {
+      "id": "ASSIGN-2",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "assigned",
+      "party_ids": [
+        "EMP-2"
+      ],
+      "source_ref": "synthetic/assignments/2",
+      "source_text": "EMP-2 is assigned as information owner of non_business_line_owner.",
+      "quote": "EMP-2 is assigned as information owner of non_business_line_owner.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "non_business_line_owner"
+    },
+    {
+      "id": "ASSIGN-3",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "assigned",
+      "party_ids": [
+        "EMP-3"
+      ],
+      "source_ref": "synthetic/assignments/3",
+      "source_text": "EMP-3 is assigned as information owner of missing_eligibility.",
+      "quote": "EMP-3 is assigned as information owner of missing_eligibility.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "missing_eligibility"
+    },
+    {
+      "id": "ASSIGN-4",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "assigned",
+      "party_ids": [
+        "EMP-4"
+      ],
+      "source_ref": "synthetic/assignments/4",
+      "source_text": "EMP-4 is assigned as information owner of conflicting_eligibility.",
+      "quote": "EMP-4 is assigned as information owner of conflicting_eligibility.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "conflicting_eligibility"
+    },
+    {
+      "id": "ASSIGN-6",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "assigned",
+      "party_ids": [
+        "EMP-6"
+      ],
+      "source_ref": "synthetic/assignments/6",
+      "source_text": "EMP-6 is assigned as information owner of incomplete_owner_list.",
+      "quote": "EMP-6 is assigned as information owner of incomplete_owner_list.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "incomplete_owner_list"
+    }
+  ],
+  "eligibility_evidence": [
+    {
+      "id": "ELIG-1-0",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "eligible",
+      "source_ref": "synthetic/eligibility/1/0",
+      "source_text": "EMP-1 is eligible under information-owner-in-business-line criteria draft-0.1 for business_line_owner.",
+      "quote": "EMP-1 is eligible under information-owner-in-business-line criteria draft-0.1 for business_line_owner.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "business_line_owner",
+      "party_id": "EMP-1",
+      "criterion_id": "information_owner_in_business_line",
+      "criterion_version": "draft-0.1"
+    },
+    {
+      "id": "ELIG-2-0",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "ineligible",
+      "source_ref": "synthetic/eligibility/2/0",
+      "source_text": "EMP-2 is ineligible under information-owner-in-business-line criteria draft-0.1 for non_business_line_owner.",
+      "quote": "EMP-2 is ineligible under information-owner-in-business-line criteria draft-0.1 for non_business_line_owner.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "non_business_line_owner",
+      "party_id": "EMP-2",
+      "criterion_id": "information_owner_in_business_line",
+      "criterion_version": "draft-0.1"
+    },
+    {
+      "id": "ELIG-4-0",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "eligible",
+      "source_ref": "synthetic/eligibility/4/0",
+      "source_text": "EMP-4 is eligible under information-owner-in-business-line criteria draft-0.1 for conflicting_eligibility.",
+      "quote": "EMP-4 is eligible under information-owner-in-business-line criteria draft-0.1 for conflicting_eligibility.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "conflicting_eligibility",
+      "party_id": "EMP-4",
+      "criterion_id": "information_owner_in_business_line",
+      "criterion_version": "draft-0.1"
+    },
+    {
+      "id": "ELIG-4-1",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "ineligible",
+      "source_ref": "synthetic/eligibility/4/1",
+      "source_text": "EMP-4 is ineligible under information-owner-in-business-line criteria draft-0.1 for conflicting_eligibility.",
+      "quote": "EMP-4 is ineligible under information-owner-in-business-line criteria draft-0.1 for conflicting_eligibility.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "conflicting_eligibility",
+      "party_id": "EMP-4",
+      "criterion_id": "information_owner_in_business_line",
+      "criterion_version": "draft-0.1"
+    },
+    {
+      "id": "ELIG-6-0",
+      "revision": "1",
+      "organization": "DEMO",
+      "responsibility": "information_ownership",
+      "assertion": "ineligible",
+      "source_ref": "synthetic/eligibility/6/0",
+      "source_text": "EMP-6 is ineligible under information-owner-in-business-line criteria draft-0.1 for incomplete_owner_list.",
+      "quote": "EMP-6 is ineligible under information-owner-in-business-line criteria draft-0.1 for incomplete_owner_list.",
+      "reviewed": true,
+      "authoritative": true,
+      "received_at": "2026-11-30T10:00:00Z",
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2026-12-01T00:00:00Z",
+      "withdrawn": false,
+      "subject_type": "information_asset",
+      "namespace": "ASSET-REGISTER",
+      "subject_id": "incomplete_owner_list",
+      "party_id": "EMP-6",
+      "criterion_id": "information_owner_in_business_line",
+      "criterion_version": "draft-0.1"
+    }
+  ]
+}

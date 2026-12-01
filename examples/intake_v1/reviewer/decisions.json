@@ -88,6 +88,37 @@
         "Commercial Banking",
         "Retail Banking"
       ]
+    },
+    {
+      "person": "operator, under delegation from Will Ellison",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": true,
+      "delegation_note": "Will Ellison authorized the operator to make synthetic-exercise decisions on December 1, 2026.",
+      "id": "D8",
+      "decision_text": "The as-of time for every assessment is December 1, 2026, 18:00 UTC. Use this fixed time and never the current clock. D6 is superseded only as to its as-of time; its remaining validity rules stay in force.",
+      "as_of": "2026-12-01T18:00:00Z",
+      "supersedes": {
+        "decision_id": "D6",
+        "fields": [
+          "as_of"
+        ]
+      }
+    },
+    {
+      "person": "operator, under delegation from Will Ellison",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": true,
+      "delegation_note": "Will Ellison authorized the operator to make synthetic-exercise decisions on December 1, 2026.",
+      "id": "D9",
+      "decision_text": "For this exercise only, each export snapshot or export timestamp counts as the receipt time of every record from that export. Record which decision supplied each derived receipt time.",
+      "synthetic_stand_in": true,
+      "receipt_fields": {
+        "exports/asset_inventory.csv": "snapshot_at",
+        "exports/ownership_register.csv": "exported_at",
+        "exports/org_directory.csv": "exported_at"
+      }
     }
   ]
 }

@@ -1,0 +1,18 @@
+synthetic,organization_id,row_id,source_system,person_id,name,email,department,line_of_business,effective_from,effective_until,status,exported_at
+TRUE,DEMO-BANK,DIR-001,HR_EXPORT,P-001,Maya Chen,maya.chen@example.invalid,Commercial Data,Commercial Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-002,HR_EXPORT,P-002,Noah Patel,noah.patel@example.invalid,Retail Data,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-003,HR_EXPORT,P-003,Sofia Alvarez,sofia.alvarez@example.invalid,Lending,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-004,HR_EXPORT,P-004,Alex Morgan,alex.morgan@example.invalid,Payments,Commercial Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-005,HR_EXPORT,P-005,Jordan Lee,jordan.lee@example.invalid,Central Infrastructure,,2026-11-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-006,HR_EXPORT,P-006,Taylor Reed,taylor.reed@example.invalid,Archive Operations,,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-007,HR_EXPORT,P-007,Casey Brooks,casey.brooks@example.invalid,Branch Data,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-008,HR_EXPORT,P-008,Riley Davis,riley.davis@example.invalid,Privacy,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-009,HR_EXPORT,P-009,Avery Wilson,avery.wilson@example.invalid,Partner Operations,Commercial Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-010,HR_EXPORT,P-010,Sam Rivera,sam.rivera@example.invalid,Marketing Platform,,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-011,HR_EXPORT,P-011,Jamie Kim,jamie.kim@example.invalid,Settlement,Commercial Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-012,HR_EXPORT,P-012,Morgan Ellis,morgan.ellis@example.invalid,Planning,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-013,HR_EXPORT,P-013,Cameron Stone,cameron.stone@example.invalid,Archive Engineering,,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-014,HR_EXPORT,P-014,Drew Park,drew.park@example.invalid,Treasury,Commercial Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-015,HR_EXPORT,P-015,Quinn Bell,quinn.bell@example.invalid,Risk Analytics,Retail Banking,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-016,HR_EXPORT,P-005,Jordan Lee,jordan.lee@example.invalid,Treasury,Commercial Banking,2026-01-01T00:00:00Z,2026-11-01T00:00:00Z,Historical,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,DIR-017,BUSINESS_DIRECTORY,P-007,Casey Brooks,casey.brooks@example.invalid,Central Infrastructure,,2026-01-01T00:00:00Z,,Active,2026-12-01T12:00:00Z

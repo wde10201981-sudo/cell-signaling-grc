@@ -1,0 +1,15 @@
+synthetic,organization_id,row_id,source_system,asset_id,person_id,owner_name,owner_email,role,assigned_at,status,exported_at,note
+TRUE,DEMO-BANK,OWN-001,GRC_REGISTER,A-001,P-001,Maya Chen,maya.chen@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-002,GRC_REGISTER,A-002,P-002,Noah Patel,noah.patel@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-003,GRC_REGISTER,A-003,,Sofia Alvares,,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,Name entered manually; identifier not supplied.
+TRUE,DEMO-BANK,OWN-004,GRC_REGISTER,A-004,P-004,Alex Morgan,alex.morgan@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-005,PAYMENTS_REGISTER,A-004,P-004,Alexander Morgan,a.morgan@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,Person ID copied from HR; contact text entered locally.
+TRUE,DEMO-BANK,OWN-006,GRC_REGISTER,A-005,P-005,Jordan Lee,jordan.lee@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-007,GRC_REGISTER,A-006,P-006,Taylor Reed,taylor.reed@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,Additional owner rows were omitted by the export filter.
+TRUE,DEMO-BANK,OWN-008,GRC_REGISTER,A-006,P-013,Cameron Stone,cameron.stone@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,Additional owner rows were omitted by the export filter.
+TRUE,DEMO-BANK,OWN-009,GRC_REGISTER,A-007,P-007,Casey Brooks,casey.brooks@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-010,GRC_REGISTER,A-009,P-999,Robin Vale,robin.vale@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-011,GRC_REGISTER,A-010,P-010,Sam Rivera,sam.rivera@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,See source_note.txt; note is not an ownership or affiliation record.
+TRUE,DEMO-BANK,OWN-012,GRC_REGISTER,A-011,P-011,Jamie Kim,jamie.kim@example.invalid,Information owner,2026-10-01T00:00:00Z,Active,2026-12-01T12:00:00Z,
+TRUE,DEMO-BANK,OWN-013,SETTLEMENT_REGISTER,A-011,,,,Information owner,2026-10-01T00:00:00Z,Unassigned,2026-12-01T12:00:00Z,Register says no information owner is assigned.
+TRUE,DEMO-BANK,OWN-014,GRC_REGISTER,A-012,P-012,Morgan Ellis,morgan.ellis@example.invalid,Information owner,2027-01-01T00:00:00Z,Planned,2026-12-01T12:00:00Z,

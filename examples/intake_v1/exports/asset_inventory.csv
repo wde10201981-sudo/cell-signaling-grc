@@ -1,0 +1,13 @@
+synthetic,organization_id,row_id,asset_id,asset_name,asset_type,system,snapshot_at
+TRUE,DEMO-BANK,INV-001,A-001,Customer Master,dataset,CRM,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-002,A-002,Customer Master,dataset,ANALYTICS,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-003,A-003,Loan Documents,document_collection,DOCS,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-004,A-004,Payment Ledger,dataset,PAYMENTS,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-005,A-005,Treasury Positions,dataset,TREASURY,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-006,A-006,Archive Extracts,dataset,ARCHIVE,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-007,A-007,Branch Metrics,dataset,BRANCH,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-008,A-008,Consent Records,document_collection,PRIVACY,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-009,A-009,Partner Feed,dataset,PARTNERS,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-010,A-010,Marketing Segments,dataset,MARKETING,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-011,A-011,Settlement Reports,document_collection,SETTLEMENT,2026-12-01T12:00:00Z
+TRUE,DEMO-BANK,INV-012,A-012,Forecast Workbook,document_collection,PLANNING,2026-12-01T12:00:00Z

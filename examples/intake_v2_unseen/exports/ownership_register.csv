@@ -1,0 +1,18 @@
+owner_email,asset_id,status,row_id,effective_until,person_id,assigned_at,organization_id,role,owner_name,exported_at,source_system,synthetic,note
+emp-z24@example.invalid,IA-N67,Active,LINK-IA-N67-1,,EMP-Z24,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Soren Lake,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-q33@example.invalid,IA-B72,Active,LINK-IA-B72-1,,EMP-Q33,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Ren Ito,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+mira.keene@example.invalid,IA-C18,Unassigned,LINK-IA-C18-2,,,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-k22@example.invalid,IA-Z41,Active,LINK-IA-Z41-2,,EMP-K22,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Idris Cole,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-k21@example.invalid,IA-Z41,Active,LINK-IA-Z41-1,,EMP-K21,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Tessa Holt,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-unknown-44@example.invalid,IA-L16,Active,LINK-IA-L16-1,,EMP-UNKNOWN-44,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Cleo Rowan,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-b46@example.invalid,IA-T80,Active,LINK-IA-T80-1,,EMP-B46,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Jules Perrin,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+mira.keene@example.invalid,IA-M09,Unassigned,LINK-IA-M09-1,,,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-y13@example.invalid,IA-J48,Active,LINK-IA-J48-1,,EMP-Y13,2027-02-15T11:00:00-05:00,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Hana Reed,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-u69@example.invalid,IA-P26,Active,LINK-IA-P26-1,2027-02-15T16:00:00Z,EMP-U69,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Amir Snow,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-q34@example.invalid,IA-B72,Active,LINK-IA-B72-2,,EMP-Q34,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Lucia Orr,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-v70@example.invalid,IA-F57,Planned,LINK-IA-F57-1,,EMP-V70,2027-02-15T16:00:01Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Dara Quill,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-x92@example.invalid,IA-D85,Active,LINK-IA-D85-1,,,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Mira Keene,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-w81@example.invalid,IA-W32,Active,LINK-IA-W32-1,,EMP-W81,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Owen Vale,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-t58@example.invalid,IA-C18,Active,LINK-IA-C18-1,,EMP-T58,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Elena Moss,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+mira.keene@example.invalid,IA-E53,Active,LINK-CONFIRMED-KEENE,,,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,M. Keene,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only
+emp-s47@example.invalid,IA-R63,Active,LINK-IA-R63-1,,EMP-S47,2027-01-10T09:00:00Z,SYNTHETIC-CEDAR-COOPERATIVE,Information owner,Nico Bell,2027-02-15T15:20:00Z,SYN-RESPONSIBILITY,TRUE,Synthetic test record only

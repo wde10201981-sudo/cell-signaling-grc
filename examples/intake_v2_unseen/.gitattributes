@@ -1,0 +1,2 @@
+# Preserve exact review-bound bytes on every platform.
+exports/** -text

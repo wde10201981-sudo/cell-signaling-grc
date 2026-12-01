@@ -1,0 +1,27 @@
+{
+  "id": "SYN-REQ-ELIGIBLE-INFORMATION-CUSTODIAN",
+  "version": "unseen-1",
+  "pattern": "qualified-assignment-0.2",
+  "source": {
+    "document": "Synthetic Cedar ownership policy",
+    "section": "Exercise 2",
+    "quote": "Each information asset must have at least one assigned information owner who is an active employee in Commercial Banking or Retail Banking.",
+    "sha256": "aa1992726781f0d0989212b98207f7b0660ce6690466672029774fbf1ac72950"
+  },
+  "responsibility": "information_ownership",
+  "interpretation_status": "draft",
+  "owner_quantifier": "at_least_one",
+  "eligibility": {
+    "id": "SYN-CEDAR-OWNER-ELIGIBILITY",
+    "version": "unseen-1",
+    "description": "Eligibility means all of: active employee, an explicit information-owner assignment, and current membership in a recognized line of business. Recognized lines of business are Commercial Banking and Retail Banking.",
+    "definition_ref": "examples/intake_v2_unseen/reviewer/decisions.json#D7",
+    "test_conditions": [
+      "active employee",
+      "an explicit information-owner assignment",
+      "current membership in a recognized line of business",
+      "recognized_lines_of_business: [\"Commercial Banking\",\"Retail Banking\"]"
+    ],
+    "definition_fingerprint": "424368e6deabf8bca6432b7f9044c18ed40e1b7cb31503811beea32d755e3ff7"
+  }
+}

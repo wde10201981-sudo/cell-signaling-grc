@@ -1,0 +1,128 @@
+{
+  "synthetic": true,
+  "human_authored": false,
+  "authorship_note": "Assistant-authored test premises authorized for a new synthetic exercise; not approvals attributed to Will Ellison. D1–D9 names are retained solely because the unchanged adapter requires this interface.",
+  "version": "unseen-test-premises-1",
+  "decisions": [
+    {
+      "id": "D1",
+      "decision_text": "Eligibility means all of: active employee, an explicit information-owner assignment, and current membership in a recognized line of business. Recognized lines of business are Commercial Banking and Retail Banking.",
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D2",
+      "decision_text": "An exact person ID may link records even when names or emails differ. A name or email alone may not. The directory is the source for people. The ownership register is the source for assignment. The inventory is the source for which assets exist. Disagreements between sources go to needs_review.",
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D3",
+      "decision_text": "Synthetic test premise: LINK-CONFIRMED-KEENE refers to EMP-A35 only. No confirmation applies to IA-D85.",
+      "identity_confirmation_scope": {
+        "organization_id": "SYNTHETIC-CEDAR-COOPERATIVE",
+        "ownership_row_id": "LINK-CONFIRMED-KEENE",
+        "directory_person_id": "EMP-A35"
+      },
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D4",
+      "decision_text": "Synthetic test premise: ownership register is complete only for IA-B72 at the assessment time.",
+      "scope": {
+        "organization_id": "SYNTHETIC-CEDAR-COOPERATIVE",
+        "asset_id": "IA-B72",
+        "evaluation_time": "2027-02-15T16:00:00Z"
+      },
+      "grants": {
+        "assignments_complete": true
+      },
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D5",
+      "decision_text": "Synthetic test-author review premise bound to these exact file bytes; no conflict or identity resolution is granted.",
+      "review_kind": "synthetic_stand_in",
+      "synthetic_stand_in": true,
+      "grants": {
+        "reviewed": true
+      },
+      "file_sha256": {
+        "exports/asset_inventory.csv": "f072e9ae93543053a8fbc796fb92b1fa5ec0d3d0dbc280062978746dab6ef64a",
+        "exports/org_directory.csv": "935b4f6be5d9f3117a8661478c64f1af597facd25b2ead551da5ed369e4664f1",
+        "exports/ownership_register.csv": "b84a7250793c6fd91b34dedb924b42baabcb27f6d82c7d53bf68d57cba9e5cf1",
+        "exports/source_note.txt": "8b29f030bb47f3acaea4dbf7eae7e2313ea8271834845dc29e9d28837f42ca9e"
+      },
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D6",
+      "decision_text": "Synthetic timing premise: blank ends last 90 days from as-of, explicit ends remain exclusive, future starts are not current.",
+      "as_of": "2027-02-15T00:00:00Z",
+      "blank_end_date_days_after_as_of": 90,
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D7",
+      "decision_text": "Eligibility means all of: active employee, an explicit information-owner assignment, and current membership in a recognized line of business. Recognized lines of business are Commercial Banking and Retail Banking.",
+      "conditions": [
+        "active employee",
+        "an explicit information-owner assignment",
+        "current membership in a recognized line of business"
+      ],
+      "recognized_lines_of_business": [
+        "Commercial Banking",
+        "Retail Banking"
+      ],
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D8",
+      "decision_text": "Synthetic timing premise: supersede only D6 as-of with February 15, 2027 at 16:00 UTC.",
+      "as_of": "2027-02-15T16:00:00Z",
+      "supersedes": {
+        "decision_id": "D6",
+        "fields": [
+          "as_of"
+        ]
+      },
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    },
+    {
+      "id": "D9",
+      "decision_text": "Synthetic stand-in: each export timestamp is the record receipt time.",
+      "synthetic_stand_in": true,
+      "receipt_fields": {
+        "exports/asset_inventory.csv": "snapshot_at",
+        "exports/ownership_register.csv": "exported_at",
+        "exports/org_directory.csv": "exported_at"
+      },
+      "person": "Agent_007 — synthetic test author, not an operator approval",
+      "date": "2026-12-01",
+      "synthetic": true,
+      "human_authored": false
+    }
+  ]
+}

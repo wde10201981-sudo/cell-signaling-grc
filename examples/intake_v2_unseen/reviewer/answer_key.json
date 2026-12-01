@@ -1,0 +1,148 @@
+{
+  "synthetic": true,
+  "reviewer_only": true,
+  "status": "frozen_before_mapper_run",
+  "author": "Agent_007",
+  "independence_limit": "New cases and semantic expectations authored before execution; author has inspected existing code. Not an externally blinded or independently human-approved benchmark.",
+  "baseline_commit": "4e722315bced08423b7f611cedfdaadb1a4698cf",
+  "evaluation_time": "2027-02-15T16:00:00Z",
+  "assets": [
+    {
+      "asset_id": "IA-Z41",
+      "scenario": "mixed_eligible_and_ineligible_owners",
+      "expected_final_result": "supported",
+      "reason": "At least one current assigned owner is an active employee in a recognized business line; a second ineligible owner does not defeat the existential rule."
+    },
+    {
+      "asset_id": "IA-B72",
+      "scenario": "complete_all_ineligible",
+      "expected_final_result": "gap",
+      "reason": "The externally declared complete owner population contains only an unrecognized-business-line owner and an inactive employee."
+    },
+    {
+      "asset_id": "IA-M09",
+      "scenario": "explicit_unassigned",
+      "expected_final_result": "gap",
+      "reason": "The designated assignment source explicitly states unassigned and there is no opposing assignment."
+    },
+    {
+      "asset_id": "IA-R63",
+      "scenario": "contradictory_directory_same_name_assets_distinct",
+      "expected_final_result": "needs_review",
+      "reason": "Overlapping current directory records disagree about the same exact person ID; review does not choose a winning affiliation."
+    },
+    {
+      "asset_id": "IA-C18",
+      "scenario": "contradictory_register",
+      "expected_final_result": "needs_review",
+      "reason": "Two current register rows assert assigned and unassigned for the same asset."
+    },
+    {
+      "asset_id": "IA-H94",
+      "scenario": "missing_register_record",
+      "expected_final_result": "not_established",
+      "reason": "No register row is supplied; missing assignment evidence does not prove nonassignment."
+    },
+    {
+      "asset_id": "IA-P26",
+      "scenario": "assignment_expired_exact_boundary",
+      "expected_final_result": "not_established",
+      "reason": "The only assignment ends exactly at the assessment instant; the exclusive end boundary makes it expired."
+    },
+    {
+      "asset_id": "IA-F57",
+      "scenario": "future_assignment_one_second",
+      "expected_final_result": "not_established",
+      "reason": "The planned assignment starts one second after assessment and supplies no current assignment."
+    },
+    {
+      "asset_id": "IA-W32",
+      "scenario": "missing_business_line",
+      "expected_final_result": "not_established",
+      "reason": "An assigned active employee has no stated business line; this is unknown eligibility, not ineligibility."
+    },
+    {
+      "asset_id": "IA-D85",
+      "scenario": "name_email_only_identity",
+      "expected_final_result": "needs_review",
+      "reason": "A matching name and email candidate cannot establish the identity of the register owner without an exact ID or scoped confirmation."
+    },
+    {
+      "asset_id": "IA-L16",
+      "scenario": "unknown_person_id",
+      "expected_final_result": "needs_review",
+      "reason": "The register names an exact person ID absent from the directory; this is an unresolved identity, not evidence of ineligibility."
+    },
+    {
+      "asset_id": "IA-J48",
+      "scenario": "inclusive_start_and_offset_end",
+      "expected_final_result": "supported",
+      "reason": "The assignment starts exactly at assessment and the directory record expires one second later after timezone conversion."
+    },
+    {
+      "asset_id": "IA-N67",
+      "scenario": "future_inventory_receipt",
+      "expected_final_result": "not_established",
+      "reason": "The inventory snapshot and its synthetic receipt occur after assessment, so this asset cannot receive current supported coverage."
+    },
+    {
+      "asset_id": "IA-E53",
+      "scenario": "scoped_confirmation_duplicate_person_names",
+      "expected_final_result": "supported",
+      "reason": "A synthetic scoped reviewer confirmation resolves this particular source row to an eligible current employee; the same name on another person ID does not broaden the confirmation."
+    },
+    {
+      "asset_id": "IA-T80",
+      "scenario": "missing_employee_status",
+      "expected_final_result": "not_established",
+      "reason": "Recognized business-line membership and an assignment do not establish active employee status when the status field is blank."
+    }
+  ],
+  "variants": [
+    {
+      "id": "changed_export_byte",
+      "mutation": "Append one ASCII space to inventory file bytes without changing D5.",
+      "expected_processing_status": "review_hash_mismatch",
+      "expected_assessment_usable": false,
+      "expected_cli_exit": 2,
+      "expected_file": "exports/asset_inventory.csv",
+      "coverage_expectation": "Do not score provisional coverage rows; this is a processing/review failure, not a coverage judgment."
+    },
+    {
+      "id": "crlf_exports",
+      "mutation": "Convert all export LF line endings to CRLF without changing D5.",
+      "expected_processing_status": "review_hash_mismatch",
+      "expected_assessment_usable": false,
+      "expected_cli_exit": 2,
+      "expected_mismatch_count": 4,
+      "coverage_expectation": "Do not score provisional rows."
+    },
+    {
+      "id": "missing_assignment_timestamp",
+      "mutation": "Blank assigned_at for IA-T80 and issue a new synthetic D5 hash in the disposable test copy only.",
+      "expected_processing_status": "exception",
+      "expected_exception": "ValueError",
+      "coverage_expectation": "Missing required time must not silently become support or a confirmed gap."
+    },
+    {
+      "id": "remove_note",
+      "mutation": "Omit source_note.txt without changing other inputs.",
+      "expected_assessment_usable": true,
+      "coverage_expectation": "Same packet, evaluator result, per-asset outcomes and links as baseline; ignored-text audit presence may differ."
+    },
+    {
+      "id": "remove_scoped_confirmation",
+      "mutation": "Remove D3 from a disposable decisions copy.",
+      "asset_id": "IA-E53",
+      "expected_final_result": "needs_review",
+      "coverage_expectation": "An unresolved name-only owner must not remain supported."
+    }
+  ],
+  "questions": [],
+  "label_counts": {
+    "supported": 3,
+    "gap": 2,
+    "not_established": 6,
+    "needs_review": 4
+  }
+}

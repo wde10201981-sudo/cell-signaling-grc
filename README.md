@@ -82,3 +82,15 @@ Run `python -m cell_signaling.assignment_demo` without Ollama to evaluate the fi
 ## Assignment plus owner eligibility
 
 Run `python -m cell_signaling.qualified_assignment_demo` without Ollama. This new version composes the existing assignment test with scoped, dated owner-eligibility evidence and uses typed asset identities. See [Qualified assignment](docs/QUALIFIED-ASSIGNMENT.md) for the six examples, draft interpretation and evidence boundaries. Existing assignment and AI experiments remain unchanged.
+
+## Ownership recovery loop
+
+Run a synthetic single-asset case through detection, local assignment, escalation,
+failed verification, fresh reassessment, separate approval and resumed monitoring.
+
+```bash
+python -m cell_signaling.homeostasis_demo
+```
+
+Use `--database local-output/ownership.sqlite` to retain a new SQLite journal.
+See [workflow, evidence gates and boundaries](docs/HOMEOSTASIS.md).

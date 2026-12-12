@@ -94,3 +94,18 @@ python -m cell_signaling.homeostasis_demo
 
 Use `--database local-output/ownership.sqlite` to retain a new SQLite journal.
 See [workflow, evidence gates and boundaries](docs/HOMEOSTASIS.md).
+
+## Phase 2 — Multi-asset ownership recovery
+
+Run the local six-cell exercise with Python 3.11+ and SQLite with JSON support.
+Choose new paths for each run. No model server or external service is required.
+
+```powershell
+python -m cell_signaling.fleet_demo --assets 10000 --database local-output/fleet.sqlite
+python -m cell_signaling.fleet_dashboard local-output/fleet.sqlite local-output/fleet.html
+python -m unittest discover -s cell_signaling
+```
+
+Open the HTML file in a browser. The completed exercise shows 35 closed cycles
+and a return to monitoring. See [Phase 2 operations and limits](docs/FLEET.md)
+for a walkthrough of the incident, monitoring, replay and scale measurements.

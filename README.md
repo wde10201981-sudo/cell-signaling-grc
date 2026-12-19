@@ -109,3 +109,10 @@ python -m unittest discover -s cell_signaling
 Open the HTML file in a browser. The completed exercise shows 35 closed cycles
 and a return to monitoring. See [Phase 2 operations and limits](docs/FLEET.md)
 for a walkthrough of the incident, monitoring, replay and scale measurements.
+
+## Sprint 3.1 — Versioned policy requirements
+
+Run `python -m cell_signaling.requirement_demo` for a synthetic annual-to-quarterly
+access review change. See [the model and 15 policy patterns](docs/REQUIREMENTS.md).
+This sprint defines inputs and revision checks. The fleet continues to run its
+existing ownership evaluator.

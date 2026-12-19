@@ -11,7 +11,8 @@ class DashboardTests(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.db = Path(folder.name) / 'fleet #1?.sqlite'
+        # Exercise URI escaping with characters permitted in Windows filenames.
+        self.db = Path(folder.name) / 'fleet #1%20.sqlite'
         self.html = self.db.with_suffix('.html')
         db = fleet_store.connect(self.db)
         fleet_signals.init(db)

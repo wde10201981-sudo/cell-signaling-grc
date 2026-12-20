@@ -122,3 +122,9 @@ existing ownership evaluator.
 Run `python -m cell_signaling.policy_demo` to evaluate one synthetic case for
 each of the 15 patterns. See [evidence and decision rules](docs/EVALUATION.md).
 The evaluator is standalone and produces draft findings only.
+
+## Sprint 3.3 — Multiple requirements per asset
+
+Run `python -m cell_signaling.portfolio_demo --assets 100` for a temporary
+exercise. See [portfolio operations](docs/PORTFOLIO.md) for the persistent
+10,000-asset demonstration and independent recovery workflows.

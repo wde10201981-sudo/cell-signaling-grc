@@ -56,6 +56,7 @@ def _validate(body):
 class Requirement:
     """Store only canonical JSON. Public objects are detached copies."""
     _json: str
+    document_bytes: bytes
 
     def __init__(self, definition, document_bytes):
         body = deepcopy(definition)
@@ -66,6 +67,7 @@ class Requirement:
         require(source['quote'] in document_bytes.decode('utf-8'), 'Quotation absent from source')
         for key in ('controls', 'evidence_types'):
             body[key].sort()
+        object.__setattr__(self, 'document_bytes', document_bytes)
         object.__setattr__(self, '_json', json.dumps(body, sort_keys=True, separators=(',', ':')))
 
     @property

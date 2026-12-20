@@ -116,3 +116,9 @@ Run `python -m cell_signaling.requirement_demo` for a synthetic annual-to-quarte
 access review change. See [the model and 15 policy patterns](docs/REQUIREMENTS.md).
 This sprint defines inputs and revision checks. The fleet continues to run its
 existing ownership evaluator.
+
+## Sprint 3.2 — Deterministic policy evaluation
+
+Run `python -m cell_signaling.policy_demo` to evaluate one synthetic case for
+each of the 15 patterns. See [evidence and decision rules](docs/EVALUATION.md).
+The evaluator is standalone and produces draft findings only.

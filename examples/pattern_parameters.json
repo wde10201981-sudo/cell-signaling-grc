@@ -1,0 +1,82 @@
+{
+  "P01": {
+    "responsibility": "owner",
+    "quantifier": "at_least_one"
+  },
+  "P02": {
+    "responsibility": "owner",
+    "criterion": "business",
+    "criterion_version": "1",
+    "definition_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "quantifier": "all"
+  },
+  "P03": {
+    "activity": "access_review",
+    "amount": 12,
+    "anchor": "January 1 UTC",
+    "minimum": 1,
+    "unit": "month",
+    "window": "calendar"
+  },
+  "P04": {
+    "start_event": "opened",
+    "end_event": "fixed",
+    "amount": 1,
+    "unit": "day"
+  },
+  "P05": {
+    "activity": "release",
+    "authority": "manager",
+    "timing": "before"
+  },
+  "P06": {
+    "first_role": "requester",
+    "second_role": "approver"
+  },
+  "P07": {
+    "inventory": "register",
+    "reference_population": "discovery"
+  },
+  "P08": {
+    "record_type": "logs",
+    "start_event": "created",
+    "bound": "minimum",
+    "amount": 1,
+    "unit": "day"
+  },
+  "P09": {
+    "metric": "utilization",
+    "operator": "le",
+    "value": "90.5",
+    "unit": "percent"
+  },
+  "P10": {
+    "authority": "risk",
+    "covered_requirement": "R1",
+    "expiry_required": true
+  },
+  "P11": {
+    "prohibited_activity": "sharing"
+  },
+  "P12": {
+    "activity": "deploy",
+    "prerequisite": "test"
+  },
+  "P13": {
+    "taxonomy": "data",
+    "taxonomy_version": "1",
+    "category": "internal"
+  },
+  "P14": {
+    "attribute": "exposure",
+    "operator": "eq",
+    "expected": "public",
+    "target_requirement": "R2"
+  },
+  "P15": {
+    "trigger": "incident",
+    "recipient": "security",
+    "amount": 1,
+    "unit": "day"
+  }
+}

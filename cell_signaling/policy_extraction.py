@@ -1,5 +1,6 @@
 """Bounded section extraction. Source text and proposed decisions are untrusted."""
 import argparse
+import re
 import time
 from hashlib import sha256
 import json
@@ -61,10 +62,15 @@ def check_clauses(source, candidates):
         if not any('at least one owner' in b['source']['quote'].casefold()
                    and b['parameters']['quantifier'] == 'at_least_one' for b in owners):
             errors.append('Missing separate P01 assignment requiring at least one owner.')
-    for body in bodies:
-        if body['pattern'] == 'P01' and body['parameters']['responsibility'] == 'owner':
-            if any(x.lower().replace('_', ' ') == 'review schedule' for x in body['evidence_types']):
-                errors.append('P01 ownership evidence includes an unrelated review schedule.')
+    for candidate in candidates:
+        body = candidate['definition']
+        if body['pattern'] == 'P01':
+            for label, values in [('evidence', body['evidence_types']),
+                                  ('dependencies', candidate['suggested_dependencies'])]:
+                for value in values:
+                    normalized = ' '.join(re.findall('[a-z0-9]+', value.casefold()))
+                    if re.search(r'\breviews? schedules?\b', normalized):
+                        errors.append(f'P01 {label} includes a review schedule. Check relevance: {value}')
         if body['pattern'] == 'P03':
             p = body['parameters']
             anchor = 'January 1 UTC' if p['window'] == 'calendar' else 'as_of'
@@ -114,11 +120,15 @@ def extract(raw, meta, ask):
         require(signature not in seen, 'Duplicate proposal')
         seen.add(signature)
         shape = schema(code)
+        if code == 'P01' and 'at least one owner' in quote.casefold():
+            shape['properties']['evidence_types'] = dict(array(enum([
+                'owner_register', 'owner_assignment_record', 'ownership_attestation'
+            ])), minItems=1, uniqueItems=True)
         if code == 'P03' and 'calendar quarter beginning january 1 utc' in quote.casefold():
             shape['properties']['parameters']['properties']['anchor'] = enum(['January 1 UTC'])
         details = ask('interpret', SAFE + 'Propose typed parameters, evidence types and responsible '
                       'cell. List possible dependencies separately. Explain assumptions. For calendar '
-                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records and exclude review schedules. Use strings for decimals.',
+                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.',
                       dict(context, item=item, cells=dict(CELLS), pattern_name=names[code]), shape)
         exact(details, schema(code)['properties'])
         strings(details['dependencies'])
@@ -146,7 +156,7 @@ def extract(raw, meta, ask):
     require(challenge['verdict'] in CHECK['properties']['verdict']['enum']
             and text(challenge['reason']), 'Invalid challenge')
     blocked = issues or not candidates or proposal['unresolved'] or challenge['omissions'] or challenge['verdict'] != 'agree'
-    return dict(version='extraction-3', validation_issues=issues, source=context, candidates=candidates, challenge=challenge,
+    return dict(version='extraction-4', validation_issues=issues, source=context, candidates=candidates, challenge=challenge,
                 unresolved=proposal['unresolved'], delivery_ready=False,
                 status='needs_follow_up' if blocked else 'expert_review_required')
 

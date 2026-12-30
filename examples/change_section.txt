@@ -1,0 +1,1 @@
+Every production change must be approved by the change manager before deployment. The requester and approver must be different people. The operations team must notify the service owner within 24 hours of deployment.

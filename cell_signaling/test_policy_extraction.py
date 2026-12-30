@@ -106,6 +106,26 @@ class PolicyExtractionTests(unittest.TestCase):
         self.assertFalse(report['delivery_ready'])
 
 
+    def test_v3_plural_schedule_and_dependency(self):
+        def ask(role, instructions, data, shape):
+            answer = fixture(role, instructions, data, shape)
+            if role == 'interpret' and data['item']['pattern'] == 'P01':
+                answer.update(evidence_types=['assignment records', 'review schedules'],
+                              dependencies=['account ownership records', 'review schedule records'])
+            return answer
+        report = extract(self.raw, self.meta, ask)
+        self.assertEqual(report['status'], 'needs_follow_up')
+        self.assertEqual(len(report['validation_issues']), 2)
+        self.assertIn('P01 evidence', report['validation_issues'][0])
+        self.assertIn('P01 dependencies', report['validation_issues'][1])
+
+    def test_schedule_variants_and_frequency_scope(self):
+        for value in ['REVIEW-SCHEDULES', 'review   schedule records', 'review_schedule']:
+            report = self.altered('interpret', lambda r:r['evidence_types'].append(value))
+            self.assertEqual(len(report['validation_issues']), 1)
+            self.assertIn('P01', report['validation_issues'][0])
+
+
 class ResetTests(unittest.TestCase):
     @patch('cell_signaling.policy_extraction.time.sleep')
     @patch('cell_signaling.policy_extraction.local_request')

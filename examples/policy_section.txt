@@ -1,0 +1,1 @@
+All privileged accounts must have at least one owner and must undergo a review at least once per calendar quarter beginning January 1 UTC.

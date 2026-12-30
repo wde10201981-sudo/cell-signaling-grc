@@ -1,0 +1,8 @@
+{
+  "organization": "DEMO",
+  "document": "Synthetic access policy",
+  "version": "1",
+  "section": "4.1",
+  "effective_at": "2026-01-01T00:00:00Z",
+  "scope": {"subject_type":"account","namespace":"IAM","population":"privileged"}
+}

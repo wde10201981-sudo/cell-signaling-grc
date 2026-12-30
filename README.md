@@ -134,3 +134,8 @@ exercise. See [portfolio operations](docs/PORTFOLIO.md) for the persistent
 Run `python -m cell_signaling.impact_demo` to trace a proposed quarterly review
 requirement through mapped records and portfolio assessments.
 See [impact reports and limitations](docs/IMPACT.md).
+
+## Sprint 3.5 — Local policy extraction
+
+Run `python -m cell_signaling.policy_extraction` for an authored offline example.
+See [local Qwen setup and review](docs/POLICY-EXTRACTION.md) before using --run.

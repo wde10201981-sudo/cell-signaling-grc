@@ -60,3 +60,16 @@ def ground_subject(code, quote, proposed):
         if len(set(hits)) == 1:
             return hits[0]
     return None
+
+
+def calendar_anchor_only(quote, items):
+    """Require a shared citation and a single recurrence with no deadline."""
+    if not any(isinstance(row, dict) and row.get('pattern') == 'P03'
+               and row.get('quote') == quote for row in items):
+        return False
+    if re.search(r'\b(?:by|before|after|within|until|and|or|unless|except|due|deadline)\b',
+                 quote, re.I):
+        return False
+    return bool(re.fullmatch(
+        r'[\w -]+ (?:once|twice|\d+ times) per calendar (?:month|quarter|year) '
+        r'(?:beginning|starting) January 1 UTC\.?', quote.strip(), re.I))

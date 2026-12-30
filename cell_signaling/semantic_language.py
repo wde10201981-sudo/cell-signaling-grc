@@ -2,11 +2,34 @@
 import re
 
 
+def source_term(code, quote, values):
+    """Limit repairs to a single terminal event with an unambiguous cue."""
+    fields = {'P12': 'prerequisite', 'P04': 'start_event', 'P15': 'trigger'}
+    field = fields[code]
+    cue = (r'only after' if code == 'P12' else
+           r'within \d+ (?:hour|day|month|year)s? (?:of|after|from|following)')
+    if (len(re.findall(r'\b' + cue + r'\b', quote, re.I)) != 1
+            or re.search(r'[;!?]|\.\s+\w|\b(?:and|if|when|not|before|until)\b', quote, re.I)):
+        return
+    match = re.search(r'\b' + cue + r' ([\w-]+(?: [\w-]+){0,5})\.?$', quote.strip(), re.I)
+    if not match:
+        return
+    term = match[1]
+    original = values[field].casefold()
+    literal = term.casefold()
+    if original == literal or (code != 'P12' and (
+            original.endswith(' ' + literal) or original.startswith(literal + ' of '))):
+        if literal != values.get('end_event', '').casefold():
+            values[field] = term
+
+
 def normalize(code, quote, params):
     values = dict(params)
     if re.search(r'\b(?:unless|except|or|instead|not monthly|not quarterly)\b', quote, re.I):
         return values
-    if code == 'P03':
+    if code in ('P04', 'P12', 'P15'):
+        source_term(code, quote, values)
+    elif code == 'P03':
         cues = []
         for match in re.finditer(r'\brolling\s+(\d+)[ -](hour|day|month|year)s?\b', quote, re.I):
             cues.append(('rolling', 'as_of', int(match[1]), match[2].lower()))
@@ -63,7 +86,7 @@ def actor_is_unstated(code, quote):
     if re.search(r'\b(by|from|and must|and shall|who|responsible for)\b|[;.!?]\s+\w', quote, re.I):
         return False
     cues = {
-        'P01': r'\b(?:plan|profile|incident|account|accounts|queue|alert|asset|record|system)s? (?:must|shall) have (?:at least|exactly) one\b',
+        'P01': r'\b(?:plan|profile|escalation|incident|account|accounts|queue|alert|asset|record|system)s? (?:must|shall) have (?:at least|exactly) one\b',
         'P02': r'\bassigned .+ (?:must|shall) (?:meet|satisfy)\b',
         'P06': r'\b(?:must|shall) be (?:different|distinct)\b',
         'P07': r'\b(?:inventory|register|roster) (?:must|shall) (?:include|contain)\b',

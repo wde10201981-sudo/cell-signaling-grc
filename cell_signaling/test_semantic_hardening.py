@@ -79,7 +79,7 @@ class Hardening(unittest.TestCase):
         model._chat.side_effect = lambda *args: fail(500) if len(history) == 1 else 'ok'
         self.assertEqual(ask('review_candidate', '', {}, {}), 'ok')
         self.assertEqual([e['status'] for e in history], ['http_500','ok'])
-        for code, attempts in [(500, 2), (400, 1)]:
+        for code, attempts in [(500, 3), (400, 1)]:
             history.clear()
             model._chat.side_effect = lambda *args: fail(code)
             with self.assertRaises(LocalAIError):

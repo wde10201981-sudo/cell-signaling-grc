@@ -90,5 +90,5 @@ def check(report, ask, safe):
             report['status'] = 'needs_follow_up'
     if issues:
         report['status'] = 'needs_follow_up'
-    report['version'] = 'extraction-7'
+    report['version'] = 'extraction-8'
     return report

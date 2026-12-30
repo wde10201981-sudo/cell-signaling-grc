@@ -28,10 +28,10 @@ def load_cases(suite):
 
 
 def audited_chat(model, history, pinned, partial=None):
-    """Only replay a reset or HTTP 500 during local inference, once per logical call."""
+    """Only replay a reset or HTTP 500 during local inference, at most twice per logical call."""
     def ask(role, instructions, data, shape):
         call_id = uuid4().hex
-        for attempt in (1, 2):
+        for attempt in (1, 2, 3):
             entry = dict(call_id=call_id, attempt=attempt, role=role, model_digest=pinned,
                          status='failed')
             history.append(entry)
@@ -52,9 +52,9 @@ def audited_chat(model, history, pinned, partial=None):
                     cause = cause.__cause__
                 if cause is None:
                     raise
-                if attempt == 2:
+                if attempt == 3:
                     raise
-                time.sleep(0.5)
+                time.sleep(0.5 * attempt)
                 model.preflight()
                 require(model.metadata['model_digest'] == pinned, 'Model changed during retry')
             else:
@@ -128,7 +128,7 @@ def run(model, folder, cases):
             counts['failed'] += 1
         counts['http_500'] += sum(a['status'] == 'http_500' for a in result['attempts'])
         counts['resets'] += sum(a['status'] == 'reset' for a in result['attempts'])
-        counts['retries'] += sum(a['attempt'] == 2 for a in result['attempts'])
+        counts['retries'] += sum(a['attempt'] > 1 for a in result['attempts'])
         metric = score(case['expected'], result.get('report', {}).get('candidates', []), components=components)
         result['score'] = metric
         for field in ('expected','matched','proposed'):

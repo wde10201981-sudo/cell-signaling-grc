@@ -85,8 +85,8 @@ class Calibration(unittest.TestCase):
         request.side_effect = ConnectionResetError()
         with self.assertRaises(ValueError):
             ask('extract', '', {}, {})
-        self.assertEqual(len(history), 4)
+        self.assertEqual(len(history), 5)
         request.side_effect = ValueError('bad schema')
         with self.assertRaises(ValueError):
             ask('extract', '', {}, {})
-        self.assertEqual(len(history), 5)
+        self.assertEqual(len(history), 6)

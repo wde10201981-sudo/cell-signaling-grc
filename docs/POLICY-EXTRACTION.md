@@ -143,3 +143,21 @@ The standalone extractor retains its single chat attempt policy.
 Run the unchanged regression with `python -m cell_signaling.semantic_benchmark --run`.
 Compare counts, HTTP errors, actor matches, validation issues and exact cases
 with the previous run before moving to the development suite.
+
+## Sprint 3.5.5 · Extraction 8
+
+For simple terminal clauses, restore cited prerequisite capitalization and
+trim expanded trigger wording to the quoted event. Inspect original_parameters
+for the model proposal. Escalation assignment language can describe a required
+role without naming a performer. A P04 proposal sharing a single calendar
+recurrence citation with P03 is logged in detection_corrections and skipped
+when the only timing cue besides frequency is the supported start anchor.
+A distinct deadline remains eligible for review.
+
+Benchmark chat calls now allow three attempts total for resets and HTTP 500,
+with 0.5 and 1 second waits and model identity verification before retry.
+Retries share a call ID. Failed cases still receive no credit. Standalone
+chat behavior and the strict benchmark scoring rules are unchanged.
+
+Run regression and development separately. Compare exact matches, outstanding
+review issues and failed calls. Offline replay can only assess saved candidates.

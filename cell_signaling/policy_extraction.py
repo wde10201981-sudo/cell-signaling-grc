@@ -119,7 +119,7 @@ def extract(raw, meta, ask, *, semantic=False):
     require(isinstance(items, list) and len(items) <= 12, 'Split into smaller sections')
     corrections = []
     if semantic:
-        from .semantic_grounding import exception_terms
+        from .semantic_grounding import calendar_anchor_only, exception_terms
         if exception_terms(source):
             corrections.append(dict(rule='exception_with_expiry', original_items=items))
             items = [dict(quote=source.strip(), statement=source.strip(), pattern='P10')]
@@ -129,6 +129,9 @@ def extract(raw, meta, ask, *, semantic=False):
         quote, code = item['quote'], item['pattern']
         require(text(quote) and quote in source and text(item['statement']), 'Invalid citation')
         require(text(code) and code in names, 'Unknown pattern')
+        if semantic and code == 'P04' and calendar_anchor_only(quote, items):
+            corrections.append(dict(rule='calendar_anchor', original_items=[item]))
+            continue
         if semantic and code == 'P02' and not re.search(r'\b[a-f0-9]{64}\b', quote):
             if re.fullmatch(r'[\w -]+ (?:must|shall) have (?:exactly|at least) one [\w-]+\.?', quote, re.I):
                 corrections.append(dict(rule='assignment', original_items=[item]))

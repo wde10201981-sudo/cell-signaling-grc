@@ -43,3 +43,41 @@ IDs are provisional, revision 1. Map to stable IDs and validate revision history
 before downstream use. Suggested links are never activated. No approvals,
 portfolio writes or impact graph changes occur. Offline fixtures exercise
 software behavior only and supply no evidence of live model accuracy.
+
+## Sprint 3.5.1 · Semantic review
+
+The CLI now produces extraction-5. Each interpreted candidate receives a
+separate challenger request in addition to the section challenge. These share
+the same model. Each candidate includes an actor excerpt or null, optional
+supporting evidence, typed dependency suggestions, validation issues, a
+semantic fingerprint and a challenge. The original requirement fingerprint
+covers only the definition. Actor and proposed links are advisory metadata
+and do not alter operational evaluation.
+
+The draft evidence vocabulary in semantic_rules.py distinguishes mandatory
+definition evidence from optional supporting context. For instance a review
+schedule can support a review but cannot replace the completion log. A
+notification requires an explicit actor for review. Prerequisite and trigger
+links need explicit source wording. English-language checks cover simple
+numeric intervals and approval ordering. These conservative rules may flag
+valid alternatives and miss implicit or ambiguous obligations.
+
+### Local synthetic benchmark
+
+With Ollama running, from the project directory run
+
+```powershell
+python -m cell_signaling.semantic_benchmark --run
+```
+
+Use --limit 1 for a smoke test. Each run creates a timestamped folder under
+local-output with per-case JSON and summary.json after final model verification.
+The 25 synthetic sections contain 31 reference obligations. The answer key
+is withheld from model calls. Field matches require one-to-one pattern matches,
+the annotated parameter subset and exact actor text or null. Recall divides
+matches by reference obligations. Precision divides by returned candidates.
+Failed cases count as missed obligations. Exact case rate requires no missing,
+extra or mismatched candidates. Check failures and follow-up counts separately.
+A field match does not certify evidence quality, wording, links or challenge
+accuracy. Inspect the individual reports. This is a development corpus, not
+an independent certification. No production decisions or graph updates occur.

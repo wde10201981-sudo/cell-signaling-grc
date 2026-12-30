@@ -66,7 +66,7 @@ def check_clauses(source, candidates):
         body = candidate['definition']
         if body['pattern'] == 'P01':
             for label, values in [('evidence', body['evidence_types']),
-                                  ('dependencies', candidate['suggested_dependencies'])]:
+                                  ('dependencies', [d['target'] if isinstance(d, dict) else d for d in candidate['suggested_dependencies']])]:
                 for value in values:
                     normalized = ' '.join(re.findall('[a-z0-9]+', value.casefold()))
                     if re.search(r'\breviews? schedules?\b', normalized):
@@ -91,7 +91,7 @@ def check_clauses(source, candidates):
     return errors
 
 
-def extract(raw, meta, ask):
+def extract(raw, meta, ask, *, semantic=False):
     exact(meta, ('organization','document','version','section','scope','effective_at'))
     timestamp(meta['effective_at'])
     exact(meta['scope'], ('subject_type','namespace','population'))
@@ -126,22 +126,36 @@ def extract(raw, meta, ask):
             ])), minItems=1, uniqueItems=True)
         if code == 'P03' and 'calendar quarter beginning january 1 utc' in quote.casefold():
             shape['properties']['parameters']['properties']['anchor'] = enum(['January 1 UTC'])
+        guidance = ''
+        if semantic:
+            from . import semantic_review
+            shape = semantic_review.configure(shape, code)
+            guidance = semantic_review.GUIDANCE
         details = ask('interpret', SAFE + 'Propose typed parameters, evidence types and responsible '
                       'cell. List possible dependencies separately. Explain assumptions. For calendar '
-                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.',
+                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.' + guidance,
                       dict(context, item=item, cells=dict(CELLS), pattern_name=names[code]), shape)
-        exact(details, schema(code)['properties'])
-        strings(details['dependencies'])
+        exact(details, shape['properties'])
+        if semantic:
+            require(isinstance(details['dependencies'], list), 'Expected typed links')
+            for link in details['dependencies']:
+                exact(link, ('type','target','quote'))
+                require(all(text(v) for v in link.values()), 'Invalid link')
+            strings(details['supporting'])
+        else:
+            strings(details['dependencies'])
         citation = dict(document=meta['document'], version=meta['version'], section=meta['section'],
                         quote=quote, sha256=sha256(raw).hexdigest())
         body = dict(schema=VERSION, catalog=catalog.VERSION, revision=1, previous=None,
                     id='candidate-'+digest([meta, item, citation]), source=citation,
                     organization=meta['organization'], effective_at=meta['effective_at'],
                     scope=meta['scope'], pattern=code, statement=item['statement'], controls=[],
-                    **{k:v for k,v in details.items() if k != 'dependencies'})
+                    **{k:v for k,v in details.items() if k not in ('dependencies','actor','supporting')})
         req = Requirement(body, raw)
         candidates.append(dict(definition=req.body, fingerprint=req.fingerprint,
                                suggested_dependencies=details['dependencies']))
+        if semantic:
+            semantic_review.annotate(candidates[-1], details)
     issues = check_clauses(source, candidates)
     challenge = ask('challenge', SAFE + 'Check the whole source against all proposals for omissions, '
                     'invented conditions, scope, timing and exceptions. Compare each duty to a separate pattern and verify numeric parameters. Do not demand details absent from the source. Dispute incorrect mappings. '
@@ -156,12 +170,20 @@ def extract(raw, meta, ask):
     require(challenge['verdict'] in CHECK['properties']['verdict']['enum']
             and text(challenge['reason']), 'Invalid challenge')
     blocked = issues or not candidates or proposal['unresolved'] or challenge['omissions'] or challenge['verdict'] != 'agree'
-    return dict(version='extraction-4', validation_issues=issues, source=context, candidates=candidates, challenge=challenge,
+    report = dict(version='extraction-4', validation_issues=issues, source=context, candidates=candidates, challenge=challenge,
                 unresolved=proposal['unresolved'], delivery_ready=False,
                 status='needs_follow_up' if blocked else 'expert_review_required')
 
 
+    if semantic:
+        from . import semantic_review
+        return semantic_review.check(report, ask, SAFE)
+    return report
+
+
 def fixture(role, instructions, data, shape):
+    if role == 'review_candidate':
+        return dict(verdict='agree', reason='Synthetic candidate review.', findings=[])
     if role == 'extract':
         return dict(items=[dict(quote=data['section_text'].strip(), statement=s, pattern=p)
                            for p,s in [('P01','Assign at least one owner per privileged account.'),
@@ -170,11 +192,17 @@ def fixture(role, instructions, data, shape):
     if role == 'challenge':
         return dict(verdict='agree', reason='Both clauses represented. Confirm cell assignment.', omissions=[], questions=[])
     owner = data['item']['pattern'] == 'P01'
-    return dict(parameters=dict(responsibility='owner', quantifier='at_least_one') if owner else
+    response = dict(parameters=dict(responsibility='owner', quantifier='at_least_one') if owner else
                 dict(activity='access_review', minimum=1, window='calendar', anchor='January 1 UTC',
                      amount=3, unit='month'), responsible_cell='CELL-003',
                 evidence_types=['owner_register' if owner else 'completion_log'],
                 dependencies=['privileged account inventory'], rationale='Proposed IAM responsibility.')
+
+
+    if 'actor' in shape['properties']:
+        response.update(actor=None, supporting=[], dependencies=[],
+                        evidence_types=['assignment_record' if owner else 'completion_log'])
+    return response
 
 
 def main():
@@ -193,13 +221,13 @@ def main():
         if args.run:
             model = LocalOllama(transport=extraction_request)
             model.preflight()
-            report = extract(raw, meta, model._chat)
+            report = extract(raw, meta, model._chat, semantic=True)
             original = model.metadata['model_digest']
             model.preflight()
             require(original == model.metadata['model_digest'], 'Model changed during extraction')
             report.update(mode='local', model=model.metadata)
         else:
-            report = dict(extract(raw, meta, fixture), mode='authored_fixture')
+            report = dict(extract(raw, meta, fixture, semantic=True), mode='authored_fixture')
         output = json.dumps(report, indent=2)
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

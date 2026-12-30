@@ -1,0 +1,383 @@
+[
+  {
+    "id": "S01",
+    "text": "Every recovery plan must have exactly one coordinator.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "parameters": {
+          "quantifier": "exactly_one"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "text": "All assigned vault custodians must meet eligibility criterion VC-7 version 2 (definition fingerprint 16e53408bab5e2914a596ae04c6f161f0dacd554c98d5353fdf6f4d487967e73).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "2"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "text": "Facilities must inspect the generator at least twice in every rolling 30-day window.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "parameters": {
+          "minimum": 2,
+          "amount": 30,
+          "unit": "day",
+          "window": "rolling"
+        },
+        "actor": "Facilities"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "text": "Payroll must correct reported salary errors within 5 days of receipt.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "parameters": {
+          "amount": 5,
+          "unit": "day"
+        },
+        "actor": "Payroll"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "text": "All supplier payments require approval from the treasurer before disbursement.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "parameters": {
+          "timing": "before"
+        },
+        "actor": "treasurer"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "text": "The invoice creator and payment authorizer must be different people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "parameters": {},
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "text": "The laptop inventory must include every laptop listed in the procurement ledger.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "parameters": {},
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "text": "Records Management must retain signed contracts for at least 6 years after termination.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "parameters": {
+          "bound": "minimum",
+          "amount": 6,
+          "unit": "year"
+        },
+        "actor": "Records Management"
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "text": "The monthly error rate must be strictly below 0.5 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "parameters": {
+          "operator": "lt",
+          "value": "0.5"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "text": "Exceptions to LOG-8 require authorization by the risk committee and an expiration date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "parameters": {
+          "covered_requirement": "LOG-8",
+          "expiry_required": true
+        },
+        "actor": "risk committee"
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "text": "Storing customer statements on personal devices is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "parameters": {},
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "text": "The migration team may start cutover only after a successful restore test.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "parameters": {},
+        "actor": "migration team"
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "text": "Under Records taxonomy version 3, payroll exports must be classified as Restricted.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "parameters": {
+          "taxonomy_version": "3",
+          "category": "Restricted"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "text": "Requirement NET-17 applies only when the exposure attribute equals public.",
+    "expected": [
+      {
+        "pattern": "P14",
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "NET-17"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "text": "Fraud Operations must notify the duty manager within 2 hours of confirming fraud.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "parameters": {
+          "amount": 2,
+          "unit": "hour"
+        },
+        "actor": "Fraud Operations"
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "text": "Customer Support must notify the case owner within 3 days of reopening a complaint.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "parameters": {
+          "amount": 3,
+          "unit": "day"
+        },
+        "actor": "Customer Support"
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "text": "Reserve capacity must be at least 15 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "parameters": {
+          "operator": "ge",
+          "value": "15"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "text": "The archive team must retain temporary copies for no more than 14 days after creation.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "parameters": {
+          "bound": "maximum",
+          "amount": 14,
+          "unit": "day"
+        },
+        "actor": "archive team"
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "text": "The sponsor must approve emergency spending after disbursement.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "parameters": {
+          "timing": "after"
+        },
+        "actor": "sponsor"
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "text": "Requirement DR-9 applies when the environment attribute is not equal to sandbox.",
+    "expected": [
+      {
+        "pattern": "P14",
+        "parameters": {
+          "operator": "ne",
+          "target_requirement": "DR-9"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S21",
+    "text": "Every vendor profile must have at least one sponsor. Procurement must review each profile at least once per calendar month starting January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "parameters": {
+          "quantifier": "at_least_one"
+        },
+        "actor": null
+      },
+      {
+        "pattern": "P03",
+        "parameters": {
+          "minimum": 1,
+          "window": "calendar",
+          "unit": "month",
+          "amount": 1
+        },
+        "actor": "Procurement"
+      }
+    ]
+  },
+  {
+    "id": "S22",
+    "text": "The controller must approve each refund before payment. The requester and approver must be different people.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "parameters": {
+          "timing": "before"
+        },
+        "actor": "controller"
+      },
+      {
+        "pattern": "P06",
+        "parameters": {},
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S23",
+    "text": "Operations must restore service within 8 hours of outage detection. Communications must notify customers within 1 hour of outage detection.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "parameters": {
+          "amount": 8,
+          "unit": "hour"
+        },
+        "actor": "Operations"
+      },
+      {
+        "pattern": "P15",
+        "parameters": {
+          "amount": 1,
+          "unit": "hour"
+        },
+        "actor": "Communications"
+      }
+    ]
+  },
+  {
+    "id": "S24",
+    "text": "The backup register must include every dataset from the data catalog. Backup failure rates must not exceed 2 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "parameters": {},
+        "actor": null
+      },
+      {
+        "pattern": "P09",
+        "parameters": {
+          "operator": "le",
+          "value": "2"
+        },
+        "actor": null
+      }
+    ]
+  },
+  {
+    "id": "S25",
+    "text": "Each incident must have exactly one lead. The incident lead must notify Legal within 6 hours of discovery. Compliance must retain the incident report for at least 18 months after closure.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "parameters": {
+          "quantifier": "exactly_one"
+        },
+        "actor": null
+      },
+      {
+        "pattern": "P15",
+        "parameters": {
+          "amount": 6,
+          "unit": "hour"
+        },
+        "actor": "incident lead"
+      },
+      {
+        "pattern": "P08",
+        "parameters": {
+          "amount": 18,
+          "unit": "month",
+          "bound": "minimum"
+        },
+        "actor": "Compliance"
+      }
+    ]
+  }
+]

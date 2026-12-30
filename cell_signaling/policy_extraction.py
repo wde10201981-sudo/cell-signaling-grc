@@ -105,20 +105,38 @@ def extract(raw, meta, ask, *, semantic=False):
     detection = ('Include the named performer in each exact quotation. A deadline following an '
                  'event is P04, notification is P15, recurring cadence is P03, only after a '
                  'prerequisite is P12. Do not add implied assignments. ' if semantic else '')
+    if semantic:
+        detection += ('P02 requires a cited eligibility criterion with a definition fingerprint. '
+                      'Requiring a role assignment is P01. Exception authorization and expiry '
+                      'belong together in P10. Never infer a duration from an expiry date. ')
     proposal = ask('extract', SAFE + detection + 'Return separate items for each duty joined by and. Never combine assignment (P01) and frequency (P03). Each statement covers only its own duty. Reuse a full quote if necessary. '
                    'Copy exact source excerpts including qualifications. Report ambiguity or '
                    'unsupported clauses in unresolved. Use one pattern per item.',
-                   dict(context, catalog=names), DETECT)
+                   dict(section_text=source, catalog=names) if semantic else dict(context, catalog=names), DETECT)
     exact(proposal, ('items','unresolved'))
     strings(proposal['unresolved'])
     items = proposal['items']
     require(isinstance(items, list) and len(items) <= 12, 'Split into smaller sections')
+    corrections = []
+    if semantic:
+        from .semantic_grounding import exception_terms
+        if exception_terms(source):
+            corrections.append(dict(rule='exception_with_expiry', original_items=items))
+            items = [dict(quote=source.strip(), statement=source.strip(), pattern='P10')]
     seen, candidates = set(), []
     for item in items:
         exact(item, ('quote','statement','pattern'))
         quote, code = item['quote'], item['pattern']
         require(text(quote) and quote in source and text(item['statement']), 'Invalid citation')
         require(text(code) and code in names, 'Unknown pattern')
+        if semantic and code == 'P02' and not re.search(r'\b[a-f0-9]{64}\b', quote):
+            if re.fullmatch(r'[\w -]+ (?:must|shall) have (?:exactly|at least) one [\w-]+\.?', quote, re.I):
+                corrections.append(dict(rule='assignment', original_items=[item]))
+                code = 'P01'
+                item = dict(item, pattern=code, statement=quote)
+            else:
+                proposal['unresolved'].append('Missing cited eligibility fingerprint: ' + quote)
+                continue
         signature = (item['statement'].strip().casefold(), code)
         require(signature not in seen, 'Duplicate proposal')
         seen.add(signature)
@@ -133,18 +151,32 @@ def extract(raw, meta, ask, *, semantic=False):
         if semantic:
             from . import semantic_review
             shape = semantic_review.configure(shape, code)
+            if code == 'P02':
+                fields = shape['properties']['parameters']['properties']
+                fields['definition_fingerprint'] = enum(re.findall(r'\b[a-f0-9]{64}\b', quote))
             guidance = semantic_review.GUIDANCE
         legacy = ('Propose typed parameters, evidence types and responsible '
                       'cell. List possible dependencies separately. Explain assumptions. For calendar '
                       'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.')
         details = ask('interpret', SAFE + (guidance or legacy),
-                      dict(context, item=item, cells=dict(CELLS), pattern_name=names[code]), shape)
+                      dict({} if semantic else context, item=item, cells=dict(CELLS),
+                           pattern_name=names[code]), shape)
         exact(details, shape['properties'])
         if semantic:
             from .semantic_language import normalize, relationships
             original = details['parameters']
+            from .semantic_rules import REQUIRED
+            evidence = details['evidence_types']
+            strings(evidence)
+            details['evidence_types'] = evidence + [e for e in REQUIRED[code] if e not in evidence]
+            if (code == 'P02' and isinstance(original, dict)
+                    and original.get('definition_fingerprint') not in fields['definition_fingerprint']['enum']):
+                proposal['unresolved'].append('Unverified eligibility fingerprint: ' + quote)
+                continue
             catalog.validate(code, original)
             details['parameters'] = normalize(code, quote, original)
+            if code == 'P10' and exception_terms(quote):
+                details['parameters'] = exception_terms(quote)
             details['dependencies'] = relationships(code, quote, details['parameters'])
             strings(details['supporting'])
         else:
@@ -160,6 +192,8 @@ def extract(raw, meta, ask, *, semantic=False):
         candidates.append(dict(definition=req.body, fingerprint=req.fingerprint,
                                suggested_dependencies=details['dependencies']))
         if semantic:
+            if evidence != details['evidence_types']:
+                candidates[-1]['original_evidence_types'] = evidence
             if original != details['parameters']:
                 candidates[-1]['original_parameters'] = original
             semantic_review.annotate(candidates[-1], details)
@@ -184,6 +218,7 @@ def extract(raw, meta, ask, *, semantic=False):
 
     if semantic:
         from . import semantic_review
+        report['detection_corrections'] = corrections
         return semantic_review.check(report, ask, SAFE)
     return report
 

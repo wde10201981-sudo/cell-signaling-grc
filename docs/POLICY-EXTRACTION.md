@@ -116,3 +116,30 @@ recall. The 50 development and 100 reserved synthetic sections are template
 variants. Keep --suite holdout unused during tuning. Seek independent review
 of the reserved keys and test on independently authored policies before
 drawing deployment conclusions.
+
+## Sprint 3.5.3 · Extraction 7
+
+Detection sees source text and the catalog. Interpretation sees one quoted
+item, its pattern and routing options. Both omit section metadata. Section
+review still sees the complete context. Narrow English rules recover named
+performers and regulated subjects from quotations. An unsupported actor may
+be null with ambiguous status, which requires follow-up even if the scoring
+key expects null. Always inspect review status alongside the strict score.
+
+A standalone exception with authorization and expiry can be consolidated
+into P10. A date alone supplies no interval. Eligibility fingerprints must
+occur in the quotation. Plain role assignments misclassified as eligibility
+can be rerouted to P01. Other missing fingerprints require follow-up.
+Inspect detection_corrections and original_* fields for changes. The catalog
+supplies missing mandatory evidence types as requests for evidence. This
+does not establish that records exist or that the requirement is satisfied.
+
+The benchmark retries a chat reset or HTTP 500 once after checking model
+identity. Failed cases retain unverified successful call outputs under
+diagnostics for local debugging. These outputs receive no score and must
+never be imported as approved requirements. Treat the files as sensitive.
+The standalone extractor retains its single chat attempt policy.
+
+Run the unchanged regression with `python -m cell_signaling.semantic_benchmark --run`.
+Compare counts, HTTP errors, actor matches, validation issues and exact cases
+with the previous run before moving to the development suite.

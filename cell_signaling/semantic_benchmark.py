@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import time
 from uuid import uuid4
+from urllib.error import HTTPError
 
 from .assessment_contract import require, digest
 from .local_ollama import LocalOllama
@@ -26,8 +27,8 @@ def load_cases(suite):
     return rows
 
 
-def audited_chat(model, history, pinned):
-    """Only replay a reset during local inference, once per logical call."""
+def audited_chat(model, history, pinned, partial=None):
+    """Only replay a reset or HTTP 500 during local inference, once per logical call."""
     def ask(role, instructions, data, shape):
         call_id = uuid4().hex
         for attempt in (1, 2):
@@ -41,11 +42,16 @@ def audited_chat(model, history, pinned):
                 answer = model._chat(role, instructions, data, shape)
             except (ValueError, OSError) as exc:
                 cause = exc
-                while cause is not None and not isinstance(cause, ConnectionResetError):
+                while cause is not None:
+                    if isinstance(cause, ConnectionResetError):
+                        entry['status'] = 'reset'
+                        break
+                    if isinstance(cause, HTTPError) and cause.code == 500:
+                        entry['status'] = 'http_500'
+                        break
                     cause = cause.__cause__
                 if cause is None:
                     raise
-                entry['status'] = 'reset'
                 if attempt == 2:
                     raise
                 time.sleep(0.5)
@@ -53,6 +59,9 @@ def audited_chat(model, history, pinned):
                 require(model.metadata['model_digest'] == pinned, 'Model changed during retry')
             else:
                 entry['status'] = 'ok'
+                if partial is not None:
+                    from copy import deepcopy
+                    partial.append(dict(role=role, output=deepcopy(answer)))
                 return answer
     return ask
 
@@ -103,9 +112,10 @@ def run(model, folder, cases):
                     section=case['id'], effective_at='2026-01-01T00:00:00Z',
                     scope=dict(namespace='demo', subject_type='case', population='synthetic'))
         result = dict(id=case['id'], run_id=run_id, attempts=[])
+        partial = []
         model.calls.clear()
         try:
-            report = extract(case['text'].encode(), meta, audited_chat(model, result['attempts'], pinned), semantic=True)
+            report = extract(case['text'].encode(), meta, audited_chat(model, result['attempts'], pinned, partial), semantic=True)
             counts['cases_with_validation_issues'] += int(bool(report['validation_issues']))
             counts['candidate_blocks'] += sum(
                 c['challenge']['verdict'] != 'agree' or bool(c['challenge']['blocking_findings'])
@@ -114,7 +124,9 @@ def run(model, folder, cases):
             counts[report['status']] += 1
         except (ValueError, OSError, KeyError, TypeError) as exc:
             result['failure'] = str(exc)
+            result['diagnostics'] = dict(unverified_outputs=partial, delivery_ready=False)
             counts['failed'] += 1
+        counts['http_500'] += sum(a['status'] == 'http_500' for a in result['attempts'])
         counts['resets'] += sum(a['status'] == 'reset' for a in result['attempts'])
         counts['retries'] += sum(a['attempt'] == 2 for a in result['attempts'])
         metric = score(case['expected'], result.get('report', {}).get('candidates', []), components=components)

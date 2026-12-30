@@ -1,7 +1,9 @@
 """Independent per-candidate checks alongside the whole-section challenger."""
+import re
+
 from .assessment_contract import digest, exact, require, strings, text
 from .local_ollama import obj, enum, array
-from .semantic_language import actor_is_unstated
+from .semantic_grounding import ground_actor, ground_subject
 from .semantic_rules import REQUIRED, SUPPORTING, validate
 
 TEXT = dict(type='string', minLength=1)
@@ -36,11 +38,12 @@ def annotate(candidate, details):
     quote = body['source']['quote']
     require(actor is None or text(actor), 'Invalid actor')
     require(subject is None or text(subject), 'Invalid subject')
-    if actor is not None and actor_is_unstated(body['pattern'], quote):
-        candidate['original_actor'] = actor
-        actor = None
-    status = 'unstated' if actor is None else 'explicit'
-    if actor is not None and (not text(actor) or actor not in quote or actor == subject):
+    actor, status = ground_actor(body['pattern'], quote, actor)
+    subject = ground_subject(body['pattern'], quote, subject)
+    for key, value in [('subject', subject), ('actor', actor)]:
+        if value != details[key]:
+            candidate['original_' + key] = details[key]
+    if actor is not None and actor == subject:
         status = 'ambiguous'
     candidate.update(actor=actor, obligation_actor=actor, actor_status=status, subject=subject,
                      required_role=body['parameters'].get('responsibility'),
@@ -65,10 +68,14 @@ def check(report, ask, safe):
         if candidate['actor_status'] == 'ambiguous':
             errors.append('Check actor against subject and citation.')
         subject = candidate['subject']
-        if subject is not None and (not text(subject) or subject not in b['source']['quote']):
+        if subject is None and 'original_subject' in candidate:
             errors.append('Subject requires an exact citation.')
+        if code in ('P04', 'P15') and not re.search(
+                r'\b(?:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[ -]+'
+                r'(?:hour|day|month|year)s?\b', b['source']['quote'], re.I):
+            errors.append('Deadline lacks an explicit source duration.')
         challenge = ask('review_candidate', safe + 'Check just this obligation against the source. '
-                        'Check actor, evidence relevance, scope, dependency direction, units and '
+                        'Routing cells are suggestions, not source claims. Check actor, evidence relevance, scope, dependency direction, units and '
                         'timing. Identify unsupported claims. Try to disprove the proposal. Only material errors belong in blocking_findings. Positive comments go in observations. Unspecified details go in questions.',
                         dict(source=report['source'], candidate=candidate,
                              mandatory=REQUIRED[code], optional=SUPPORTING[code]), REVIEW)
@@ -83,5 +90,5 @@ def check(report, ask, safe):
             report['status'] = 'needs_follow_up'
     if issues:
         report['status'] = 'needs_follow_up'
-    report['version'] = 'extraction-6'
+    report['version'] = 'extraction-7'
     return report

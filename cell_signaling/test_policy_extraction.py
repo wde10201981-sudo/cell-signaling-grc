@@ -1,5 +1,7 @@
 import json
 import unittest
+from unittest.mock import patch
+from cell_signaling.policy_extraction import LocalAIError, extraction_request
 
 from cell_signaling.policy_extraction import ROOT, extract, fixture, LocalOllama
 from cell_signaling.requirements import Requirement
@@ -63,3 +65,39 @@ class PolicyExtractionTests(unittest.TestCase):
     def test_input_budget(self):
         with self.assertRaises(ValueError):
             extract(b'x'*4001, self.meta, fixture)
+
+    def test_combined_monthly_proposal_despite_challenger_agreement(self):
+        def ask(role, instructions, data, shape):
+            answer = fixture(role, instructions, data, shape)
+            if role == 'extract':
+                answer['items'].pop(0)
+                answer['items'][0]['statement'] = self.raw.decode().strip()
+            if role == 'interpret':
+                answer['parameters']['amount'] = 1
+            return answer
+        report = extract(self.raw, self.meta, ask)
+        self.assertEqual(report['challenge']['verdict'], 'agree')
+        self.assertEqual(report['status'], 'needs_follow_up')
+        self.assertEqual(len(report['validation_issues']), 2)
+        self.assertFalse(report['delivery_ready'])
+
+
+class ResetTests(unittest.TestCase):
+    @patch('cell_signaling.policy_extraction.time.sleep')
+    @patch('cell_signaling.policy_extraction.local_request')
+    def test_metadata_retry(self, request, sleep):
+        from urllib.error import URLError
+        wrapped = LocalAIError('unreachable')
+        wrapped.__cause__ = URLError(ConnectionResetError())
+        request.side_effect = [ConnectionResetError(), wrapped, {'version':'ok'}]
+        self.assertEqual(extraction_request('/api/version'), {'version':'ok'})
+        self.assertEqual(sleep.call_count, 2)
+
+    @patch('cell_signaling.policy_extraction.time.sleep')
+    @patch('cell_signaling.policy_extraction.local_request', side_effect=ConnectionResetError)
+    def test_bounded_and_no_chat_replay(self, request, sleep):
+        for path, count in [('/api/tags',3),('/api/show',3),('/api/chat',1)]:
+            request.reset_mock()
+            with self.assertRaisesRegex(LocalAIError, path):
+                extraction_request(path)
+            self.assertEqual(request.call_count, count)

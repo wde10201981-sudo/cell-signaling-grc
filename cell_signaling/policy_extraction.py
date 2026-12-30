@@ -1,5 +1,6 @@
 """Bounded section extraction. Source text and proposed decisions are untrusted."""
 import argparse
+import time
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 from . import policy_patterns as catalog
 from .assessment_contract import digest, exact, require, strings, text
 from .fleet_signals import CELLS
-from .local_ollama import LocalOllama, array, enum, obj, strict_json
+from .local_ollama import LocalOllama, LocalAIError, local_request, array, enum, obj, strict_json
 from .requirements import Requirement, VERSION
 from .responsibility_assignment import timestamp
 
@@ -35,6 +36,46 @@ def schema(code):
                     evidence_types=array(TEXT), dependencies=array(TEXT), rationale=TEXT))
 
 
+def extraction_request(path, payload=None):
+    """Retry only read-only metadata requests on a connection reset."""
+    attempts = 3 if path in ('/api/version', '/api/tags', '/api/show') else 1
+    for attempt in range(attempts):
+        try:
+            return local_request(path, payload)
+        except (ConnectionResetError, LocalAIError) as exc:
+            if isinstance(exc, LocalAIError) and not isinstance(
+                    getattr(exc.__cause__, 'reason', None), ConnectionResetError):
+                raise
+            if attempt + 1 == attempts:
+                raise LocalAIError(f'Connection reset at {path} after {attempts} attempt(s).') from exc
+            time.sleep(0.5 * (attempt + 1))
+
+
+def check_clauses(source, candidates):
+    """Narrow English-language checks. Flag mismatches without changing the proposal."""
+    errors = []
+    bodies = [c['definition'] for c in candidates]
+    lower = source.casefold()
+    if 'at least one owner' in lower:
+        owners = [b for b in bodies if b['pattern'] == 'P01']
+        if not any('at least one owner' in b['source']['quote'].casefold()
+                   and b['parameters']['quantifier'] == 'at_least_one' for b in owners):
+            errors.append('Missing separate P01 assignment requiring at least one owner.')
+    if 'calendar quarter' in lower:
+        reviews = [b for b in bodies if b['pattern'] == 'P03'
+                   and 'calendar quarter' in b['source']['quote'].casefold()]
+        if not reviews:
+            errors.append('Missing P03 calendar-quarter obligation.')
+        for b in reviews:
+            p = b['parameters']
+            quote = b['source']['quote'].casefold()
+            if ((p['window'], p['unit'], p['amount']) != ('calendar', 'month', 3)
+                    or ('once per calendar quarter' in quote and p['minimum'] != 1)
+                    or ('january 1 utc' in quote and p['anchor'] != 'January 1 UTC')):
+                errors.append('Check P03 timing. A calendar quarter spans three months.')
+    return errors
+
+
 def extract(raw, meta, ask):
     exact(meta, ('organization','document','version','section','scope','effective_at'))
     timestamp(meta['effective_at'])
@@ -46,7 +87,7 @@ def extract(raw, meta, ask):
     require(text(source), 'Empty section')
     context = dict(metadata=meta, section_text=source)
     names = {key:value[0] for key,value in catalog.PATTERNS.items()}
-    proposal = ask('extract', SAFE + 'Split compound obligations into atomic statements. '
+    proposal = ask('extract', SAFE + 'Return separate items for each duty joined by and. Never combine assignment (P01) and frequency (P03). Each statement covers only its own duty. Reuse a full quote if necessary. '
                    'Copy exact source excerpts including qualifications. Report ambiguity or '
                    'unsupported clauses in unresolved. Use one pattern per item.',
                    dict(context, catalog=names), DETECT)
@@ -65,7 +106,7 @@ def extract(raw, meta, ask):
         seen.add(signature)
         details = ask('interpret', SAFE + 'Propose typed parameters, evidence types and responsible '
                       'cell. List possible dependencies separately. Explain assumptions. For calendar '
-                      'windows use January 1 UTC, rolling as_of. Use strings for decimals.',
+                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Include only evidence for the selected duty. Use strings for decimals.',
                       dict(context, item=item, cells=dict(CELLS), pattern_name=names[code]), schema(code))
         exact(details, schema(code)['properties'])
         strings(details['dependencies'])
@@ -79,15 +120,16 @@ def extract(raw, meta, ask):
         req = Requirement(body, raw)
         candidates.append(dict(definition=req.body, fingerprint=req.fingerprint,
                                suggested_dependencies=details['dependencies']))
+    issues = check_clauses(source, candidates)
     challenge = ask('challenge', SAFE + 'Check the whole source against all proposals for omissions, '
-                    'invented conditions, scope, timing and exceptions. Dispute incorrect mappings.',
+                    'invented conditions, scope, timing and exceptions. Compare each duty to a separate pattern and verify numeric parameters. Do not demand details absent from the source. Dispute incorrect mappings.',
                     dict(context, candidates=candidates, unresolved=proposal['unresolved'], catalog=names), CHECK)
     exact(challenge, CHECK['properties'])
     strings(challenge['omissions'])
     require(challenge['verdict'] in CHECK['properties']['verdict']['enum']
             and text(challenge['reason']), 'Invalid challenge')
-    blocked = not candidates or proposal['unresolved'] or challenge['omissions'] or challenge['verdict'] != 'agree'
-    return dict(version='extraction-1', source=context, candidates=candidates, challenge=challenge,
+    blocked = issues or not candidates or proposal['unresolved'] or challenge['omissions'] or challenge['verdict'] != 'agree'
+    return dict(version='extraction-2', validation_issues=issues, source=context, candidates=candidates, challenge=challenge,
                 unresolved=proposal['unresolved'], delivery_ready=False,
                 status='needs_follow_up' if blocked else 'expert_review_required')
 
@@ -122,7 +164,7 @@ def main():
         raw = (args.input or ROOT/'policy_section.txt').read_bytes()
         meta = strict_json((args.metadata or ROOT/'policy_section.json').read_text(encoding='utf-8-sig'))
         if args.run:
-            model = LocalOllama()
+            model = LocalOllama(transport=extraction_request)
             model.preflight()
             report = extract(raw, meta, model._chat)
             original = model.metadata['model_digest']

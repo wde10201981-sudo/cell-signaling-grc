@@ -1,0 +1,1742 @@
+[
+  {
+    "id": "H001",
+    "text": "All assigned Treasury auditors must satisfy criterion A-1 version 2 (definition fingerprint 948dc5c63ab5b5e8a40526070bc905349aa1e3f8f2c93b1174a8672678b2e7de).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "2",
+          "definition_fingerprint": "948dc5c63ab5b5e8a40526070bc905349aa1e3f8f2c93b1174a8672678b2e7de"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H002",
+    "text": "At least once in each rolling 2-day period, Treasury Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Treasury Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H003",
+    "text": "Within 2 hours following detection, Treasury Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Treasury Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H004",
+    "text": "Every Treasury transfer requires approval by the director after settlement. The Treasury originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H005",
+    "text": "The Treasury roster shall contain every employee in the payroll ledger. The Treasury omission rate shall be strictly below 2.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "2.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H006",
+    "text": "For no more than 2 years from cancellation, Treasury Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Treasury Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H007",
+    "text": "Exceptions to TREASURY-2 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "TREASURY-2",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H008",
+    "text": "Using shared credentials for Treasury is forbidden. Treasury Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Treasury Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H009",
+    "text": "Under the Treasury taxonomy version 2, invoices shall be classified as Internal. Requirement DOC-2 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "2",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H010",
+    "text": "Each Treasury alert shall have exactly one analyst. Within 2 days of discovery, Treasury Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Treasury Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H011",
+    "text": "All assigned Procurement auditors must satisfy criterion A-2 version 3 (definition fingerprint 88b8cb14eb448554433d4623df84de0b76d69aa6638b81bff90694ed151bea12).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "3",
+          "definition_fingerprint": "88b8cb14eb448554433d4623df84de0b76d69aa6638b81bff90694ed151bea12"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H012",
+    "text": "At least once in each rolling 3-day period, Procurement Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Procurement Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H013",
+    "text": "Within 3 hours following detection, Procurement Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Procurement Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H014",
+    "text": "Every Procurement transfer requires approval by the director after settlement. The Procurement originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H015",
+    "text": "The Procurement roster shall contain every employee in the payroll ledger. The Procurement omission rate shall be strictly below 3.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "3.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H016",
+    "text": "For no more than 3 years from cancellation, Procurement Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Procurement Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H017",
+    "text": "Exceptions to PROCUREMENT-3 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "PROCUREMENT-3",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H018",
+    "text": "Using shared credentials for Procurement is forbidden. Procurement Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Procurement Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H019",
+    "text": "Under the Procurement taxonomy version 3, invoices shall be classified as Internal. Requirement DOC-3 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "3",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H020",
+    "text": "Each Procurement alert shall have exactly one analyst. Within 3 days of discovery, Procurement Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Procurement Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H021",
+    "text": "All assigned Lending auditors must satisfy criterion A-3 version 4 (definition fingerprint 946ccb8b25d4f077259798c5fdc351bca8b11363baa1a5d4822c3984904b9128).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "4",
+          "definition_fingerprint": "946ccb8b25d4f077259798c5fdc351bca8b11363baa1a5d4822c3984904b9128"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H022",
+    "text": "At least once in each rolling 4-day period, Lending Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Lending Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H023",
+    "text": "Within 4 hours following detection, Lending Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Lending Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H024",
+    "text": "Every Lending transfer requires approval by the director after settlement. The Lending originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H025",
+    "text": "The Lending roster shall contain every employee in the payroll ledger. The Lending omission rate shall be strictly below 4.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "4.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H026",
+    "text": "For no more than 4 years from cancellation, Lending Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Lending Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H027",
+    "text": "Exceptions to LENDING-4 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "LENDING-4",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H028",
+    "text": "Using shared credentials for Lending is forbidden. Lending Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Lending Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H029",
+    "text": "Under the Lending taxonomy version 4, invoices shall be classified as Internal. Requirement DOC-4 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "4",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H030",
+    "text": "Each Lending alert shall have exactly one analyst. Within 4 days of discovery, Lending Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Lending Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H031",
+    "text": "All assigned Compliance auditors must satisfy criterion A-4 version 5 (definition fingerprint fbdfde7489ebbc1ab039814960ad609c006643c97ac56e410fa40a9bf09dfc57).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "5",
+          "definition_fingerprint": "fbdfde7489ebbc1ab039814960ad609c006643c97ac56e410fa40a9bf09dfc57"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H032",
+    "text": "At least once in each rolling 5-day period, Compliance Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Compliance Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H033",
+    "text": "Within 5 hours following detection, Compliance Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Compliance Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H034",
+    "text": "Every Compliance transfer requires approval by the director after settlement. The Compliance originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H035",
+    "text": "The Compliance roster shall contain every employee in the payroll ledger. The Compliance omission rate shall be strictly below 5.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "5.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H036",
+    "text": "For no more than 5 years from cancellation, Compliance Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Compliance Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H037",
+    "text": "Exceptions to COMPLIANCE-5 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "COMPLIANCE-5",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H038",
+    "text": "Using shared credentials for Compliance is forbidden. Compliance Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Compliance Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H039",
+    "text": "Under the Compliance taxonomy version 5, invoices shall be classified as Internal. Requirement DOC-5 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "5",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H040",
+    "text": "Each Compliance alert shall have exactly one analyst. Within 5 days of discovery, Compliance Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Compliance Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H041",
+    "text": "All assigned Fraud auditors must satisfy criterion A-5 version 6 (definition fingerprint 26659d3d87812ae3a9dc6a6285a2a9814d31fc98284f2f35fc0afa8e9f8909c4).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "6",
+          "definition_fingerprint": "26659d3d87812ae3a9dc6a6285a2a9814d31fc98284f2f35fc0afa8e9f8909c4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H042",
+    "text": "At least once in each rolling 6-day period, Fraud Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Fraud Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H043",
+    "text": "Within 6 hours following detection, Fraud Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Fraud Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H044",
+    "text": "Every Fraud transfer requires approval by the director after settlement. The Fraud originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H045",
+    "text": "The Fraud roster shall contain every employee in the payroll ledger. The Fraud omission rate shall be strictly below 6.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "6.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H046",
+    "text": "For no more than 6 years from cancellation, Fraud Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Fraud Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H047",
+    "text": "Exceptions to FRAUD-6 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "FRAUD-6",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H048",
+    "text": "Using shared credentials for Fraud is forbidden. Fraud Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Fraud Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H049",
+    "text": "Under the Fraud taxonomy version 6, invoices shall be classified as Internal. Requirement DOC-6 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "6",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H050",
+    "text": "Each Fraud alert shall have exactly one analyst. Within 6 days of discovery, Fraud Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Fraud Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H051",
+    "text": "All assigned Marketing auditors must satisfy criterion A-6 version 7 (definition fingerprint 009835032c9e4bfd7788ad2ff78c953f1c7f3ff2f7977f38c46b52d33b3dc9db).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "7",
+          "definition_fingerprint": "009835032c9e4bfd7788ad2ff78c953f1c7f3ff2f7977f38c46b52d33b3dc9db"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H052",
+    "text": "At least once in each rolling 7-day period, Marketing Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Marketing Services",
+        "parameters": {
+          "amount": 7,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H053",
+    "text": "Within 7 hours following detection, Marketing Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Marketing Services",
+        "parameters": {
+          "amount": 7,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H054",
+    "text": "Every Marketing transfer requires approval by the director after settlement. The Marketing originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H055",
+    "text": "The Marketing roster shall contain every employee in the payroll ledger. The Marketing omission rate shall be strictly below 7.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "7.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H056",
+    "text": "For no more than 7 years from cancellation, Marketing Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Marketing Services",
+        "parameters": {
+          "amount": 7,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H057",
+    "text": "Exceptions to MARKETING-7 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "MARKETING-7",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H058",
+    "text": "Using shared credentials for Marketing is forbidden. Marketing Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Marketing Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H059",
+    "text": "Under the Marketing taxonomy version 7, invoices shall be classified as Internal. Requirement DOC-7 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "7",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-7"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H060",
+    "text": "Each Marketing alert shall have exactly one analyst. Within 7 days of discovery, Marketing Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Marketing Services",
+        "parameters": {
+          "amount": 7,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H061",
+    "text": "All assigned Finance auditors must satisfy criterion A-7 version 8 (definition fingerprint a5a718fe610ba97267620b39803f6ad2827c00457943240dc942a5b2223a5f66).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "8",
+          "definition_fingerprint": "a5a718fe610ba97267620b39803f6ad2827c00457943240dc942a5b2223a5f66"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H062",
+    "text": "At least once in each rolling 8-day period, Finance Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Finance Services",
+        "parameters": {
+          "amount": 8,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H063",
+    "text": "Within 8 hours following detection, Finance Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Finance Services",
+        "parameters": {
+          "amount": 8,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H064",
+    "text": "Every Finance transfer requires approval by the director after settlement. The Finance originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H065",
+    "text": "The Finance roster shall contain every employee in the payroll ledger. The Finance omission rate shall be strictly below 8.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "8.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H066",
+    "text": "For no more than 8 years from cancellation, Finance Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Finance Services",
+        "parameters": {
+          "amount": 8,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H067",
+    "text": "Exceptions to FINANCE-8 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "FINANCE-8",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H068",
+    "text": "Using shared credentials for Finance is forbidden. Finance Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Finance Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H069",
+    "text": "Under the Finance taxonomy version 8, invoices shall be classified as Internal. Requirement DOC-8 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "8",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-8"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H070",
+    "text": "Each Finance alert shall have exactly one analyst. Within 8 days of discovery, Finance Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Finance Services",
+        "parameters": {
+          "amount": 8,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H071",
+    "text": "All assigned Security auditors must satisfy criterion A-8 version 9 (definition fingerprint f534bbe691d443f8daa30e9b83334464b7364127361cfd439f5b5e997e25ec47).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "9",
+          "definition_fingerprint": "f534bbe691d443f8daa30e9b83334464b7364127361cfd439f5b5e997e25ec47"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H072",
+    "text": "At least once in each rolling 9-day period, Security Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Security Services",
+        "parameters": {
+          "amount": 9,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H073",
+    "text": "Within 9 hours following detection, Security Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Security Services",
+        "parameters": {
+          "amount": 9,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H074",
+    "text": "Every Security transfer requires approval by the director after settlement. The Security originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H075",
+    "text": "The Security roster shall contain every employee in the payroll ledger. The Security omission rate shall be strictly below 9.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "9.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H076",
+    "text": "For no more than 9 years from cancellation, Security Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Security Services",
+        "parameters": {
+          "amount": 9,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H077",
+    "text": "Exceptions to SECURITY-9 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "SECURITY-9",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H078",
+    "text": "Using shared credentials for Security is forbidden. Security Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Security Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H079",
+    "text": "Under the Security taxonomy version 9, invoices shall be classified as Internal. Requirement DOC-9 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "9",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-9"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H080",
+    "text": "Each Security alert shall have exactly one analyst. Within 9 days of discovery, Security Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Security Services",
+        "parameters": {
+          "amount": 9,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H081",
+    "text": "All assigned Legal auditors must satisfy criterion A-9 version 10 (definition fingerprint 221ef46b788b7bf8b11167a48f44b0805e8967dc13b3761c80debc5f4b00766c).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "10",
+          "definition_fingerprint": "221ef46b788b7bf8b11167a48f44b0805e8967dc13b3761c80debc5f4b00766c"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H082",
+    "text": "At least once in each rolling 10-day period, Legal Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Legal Services",
+        "parameters": {
+          "amount": 10,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H083",
+    "text": "Within 10 hours following detection, Legal Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Legal Services",
+        "parameters": {
+          "amount": 10,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H084",
+    "text": "Every Legal transfer requires approval by the director after settlement. The Legal originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H085",
+    "text": "The Legal roster shall contain every employee in the payroll ledger. The Legal omission rate shall be strictly below 10.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "10.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H086",
+    "text": "For no more than 10 years from cancellation, Legal Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Legal Services",
+        "parameters": {
+          "amount": 10,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H087",
+    "text": "Exceptions to LEGAL-10 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "LEGAL-10",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H088",
+    "text": "Using shared credentials for Legal is forbidden. Legal Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Legal Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H089",
+    "text": "Under the Legal taxonomy version 10, invoices shall be classified as Internal. Requirement DOC-10 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "10",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-10"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H090",
+    "text": "Each Legal alert shall have exactly one analyst. Within 10 days of discovery, Legal Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Legal Services",
+        "parameters": {
+          "amount": 10,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H091",
+    "text": "All assigned Operations auditors must satisfy criterion A-10 version 11 (definition fingerprint 1653365f65b9061d88174bc9c421c6db48d40f0b280b44ca0973364458eb7557).",
+    "expected": [
+      {
+        "pattern": "P02",
+        "actor": null,
+        "parameters": {
+          "quantifier": "all",
+          "criterion_version": "11",
+          "definition_fingerprint": "1653365f65b9061d88174bc9c421c6db48d40f0b280b44ca0973364458eb7557"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H092",
+    "text": "At least once in each rolling 11-day period, Operations Services shall reconcile entries.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Operations Services",
+        "parameters": {
+          "amount": 11,
+          "unit": "day",
+          "window": "rolling",
+          "anchor": "as_of",
+          "minimum": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "H093",
+    "text": "Within 11 hours following detection, Operations Services shall isolate affected devices.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Operations Services",
+        "parameters": {
+          "amount": 11,
+          "unit": "hour"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H094",
+    "text": "Every Operations transfer requires approval by the director after settlement. The Operations originator and director must be different individuals.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "director",
+        "parameters": {
+          "timing": "after"
+        }
+      },
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "H095",
+    "text": "The Operations roster shall contain every employee in the payroll ledger. The Operations omission rate shall be strictly below 11.5 percent.",
+    "expected": [
+      {
+        "pattern": "P07",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "lt",
+          "value": "11.5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H096",
+    "text": "For no more than 11 years from cancellation, Operations Services shall retain receipts.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Operations Services",
+        "parameters": {
+          "amount": 11,
+          "unit": "year",
+          "bound": "maximum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H097",
+    "text": "Exceptions to OPERATIONS-11 need authorization by the board and a mandatory expiry date.",
+    "expected": [
+      {
+        "pattern": "P10",
+        "actor": "board",
+        "parameters": {
+          "covered_requirement": "OPERATIONS-11",
+          "expiry_required": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "H098",
+    "text": "Using shared credentials for Operations is forbidden. Operations Services shall activate terminals only after inspection.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      },
+      {
+        "pattern": "P12",
+        "actor": "Operations Services",
+        "parameters": {
+          "prerequisite": "inspection"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H099",
+    "text": "Under the Operations taxonomy version 11, invoices shall be classified as Internal. Requirement DOC-11 applies when the region attribute equals east.",
+    "expected": [
+      {
+        "pattern": "P13",
+        "actor": null,
+        "parameters": {
+          "taxonomy_version": "11",
+          "category": "Internal"
+        }
+      },
+      {
+        "pattern": "P14",
+        "actor": null,
+        "parameters": {
+          "operator": "eq",
+          "target_requirement": "DOC-11"
+        }
+      }
+    ]
+  },
+  {
+    "id": "H100",
+    "text": "Each Operations alert shall have exactly one analyst. Within 11 days of discovery, Operations Services shall notify Counsel.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      },
+      {
+        "pattern": "P15",
+        "actor": "Operations Services",
+        "parameters": {
+          "amount": 11,
+          "unit": "day",
+          "recipient": "Counsel"
+        }
+      }
+    ]
+  }
+]

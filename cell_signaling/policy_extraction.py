@@ -102,7 +102,10 @@ def extract(raw, meta, ask, *, semantic=False):
     require(text(source), 'Empty section')
     context = dict(metadata=meta, section_text=source)
     names = {key:value[0] for key,value in catalog.PATTERNS.items()}
-    proposal = ask('extract', SAFE + 'Return separate items for each duty joined by and. Never combine assignment (P01) and frequency (P03). Each statement covers only its own duty. Reuse a full quote if necessary. '
+    detection = ('Include the named performer in each exact quotation. A deadline following an '
+                 'event is P04, notification is P15, recurring cadence is P03, only after a '
+                 'prerequisite is P12. Do not add implied assignments. ' if semantic else '')
+    proposal = ask('extract', SAFE + detection + 'Return separate items for each duty joined by and. Never combine assignment (P01) and frequency (P03). Each statement covers only its own duty. Reuse a full quote if necessary. '
                    'Copy exact source excerpts including qualifications. Report ambiguity or '
                    'unsupported clauses in unresolved. Use one pattern per item.',
                    dict(context, catalog=names), DETECT)
@@ -131,16 +134,18 @@ def extract(raw, meta, ask, *, semantic=False):
             from . import semantic_review
             shape = semantic_review.configure(shape, code)
             guidance = semantic_review.GUIDANCE
-        details = ask('interpret', SAFE + 'Propose typed parameters, evidence types and responsible '
+        legacy = ('Propose typed parameters, evidence types and responsible '
                       'cell. List possible dependencies separately. Explain assumptions. For calendar '
-                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.' + guidance,
+                      'windows use January 1 UTC, rolling as_of. Quarterly means amount 3, unit month, minimum 1 for once per quarter. Keep evidence and dependencies specific to the selected duty. For ownership use assignment records. Return empty dependencies unless explicitly required by that clause. Use strings for decimals.')
+        details = ask('interpret', SAFE + (guidance or legacy),
                       dict(context, item=item, cells=dict(CELLS), pattern_name=names[code]), shape)
         exact(details, shape['properties'])
         if semantic:
-            require(isinstance(details['dependencies'], list), 'Expected typed links')
-            for link in details['dependencies']:
-                exact(link, ('type','target','quote'))
-                require(all(text(v) for v in link.values()), 'Invalid link')
+            from .semantic_language import normalize, relationships
+            original = details['parameters']
+            catalog.validate(code, original)
+            details['parameters'] = normalize(code, quote, original)
+            details['dependencies'] = relationships(code, quote, details['parameters'])
             strings(details['supporting'])
         else:
             strings(details['dependencies'])
@@ -150,11 +155,13 @@ def extract(raw, meta, ask, *, semantic=False):
                     id='candidate-'+digest([meta, item, citation]), source=citation,
                     organization=meta['organization'], effective_at=meta['effective_at'],
                     scope=meta['scope'], pattern=code, statement=item['statement'], controls=[],
-                    **{k:v for k,v in details.items() if k not in ('dependencies','actor','supporting')})
+                    **{k:v for k,v in details.items() if k not in ('dependencies','actor','subject','supporting')})
         req = Requirement(body, raw)
         candidates.append(dict(definition=req.body, fingerprint=req.fingerprint,
                                suggested_dependencies=details['dependencies']))
         if semantic:
+            if original != details['parameters']:
+                candidates[-1]['original_parameters'] = original
             semantic_review.annotate(candidates[-1], details)
     issues = check_clauses(source, candidates)
     challenge = ask('challenge', SAFE + 'Check the whole source against all proposals for omissions, '
@@ -183,7 +190,7 @@ def extract(raw, meta, ask, *, semantic=False):
 
 def fixture(role, instructions, data, shape):
     if role == 'review_candidate':
-        return dict(verdict='agree', reason='Synthetic candidate review.', findings=[])
+        return dict(verdict='agree', reason='Synthetic candidate review.', blocking_findings=[], observations=[], warnings=[], questions=[])
     if role == 'extract':
         return dict(items=[dict(quote=data['section_text'].strip(), statement=s, pattern=p)
                            for p,s in [('P01','Assign at least one owner per privileged account.'),
@@ -200,7 +207,8 @@ def fixture(role, instructions, data, shape):
 
 
     if 'actor' in shape['properties']:
-        response.update(actor=None, supporting=[], dependencies=[],
+        response.pop('dependencies')
+        response.update(actor=None, subject='privileged accounts', supporting=[],
                         evidence_types=['assignment_record' if owner else 'completion_log'])
     return response
 

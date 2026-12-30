@@ -67,7 +67,12 @@ def _links(code, links, quote, params):
             issues.append('Duplicate relationship.')
         seen.add(key)
         literal = r'(?<!\w)' + re.escape(target) + r'(?!\w)'
-        if kind == 'prerequisite':
+        if kind in ('requires', 'precedes', 'triggered_by', 'applies_to', 'implemented_by',
+                    'supported_by', 'accountable_to', 'related_to'):
+            from .semantic_language import relationships
+            if link not in relationships(code, quote, params):
+                issues.append('Unsupported relationship direction or target.')
+        elif kind == 'prerequisite':
             # Restrict causal claims to P12. Later actions in another clause
             # cannot become prerequisites simply because they were mentioned.
             if (code != 'P12' or params['prerequisite'].casefold() != target.casefold()

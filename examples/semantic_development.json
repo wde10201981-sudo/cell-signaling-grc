@@ -1,0 +1,722 @@
+[
+  {
+    "id": "D001",
+    "text": "Each Billing queue must have exactly one supervisor.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D002",
+    "text": "Billing Services must inspect case files twice per calendar month beginning January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Billing Services",
+        "parameters": {
+          "amount": 1,
+          "unit": "month",
+          "minimum": 2,
+          "window": "calendar",
+          "anchor": "January 1 UTC"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D003",
+    "text": "Billing Services must close tickets within 2 days of registration.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Billing Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "day",
+          "start_event": "registration"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D004",
+    "text": "Billing Services must approve releases before publication.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "Billing Services",
+        "parameters": {
+          "timing": "before"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D005",
+    "text": "The Billing preparer and signer must be distinct people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D006",
+    "text": "Billing defects must not exceed 2 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "le",
+          "value": "2"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D007",
+    "text": "Billing Services must retain tickets for at least 2 months after closure.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Billing Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "month",
+          "bound": "minimum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D008",
+    "text": "Copying Billing records to private storage is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D009",
+    "text": "Billing Services may release funds only after verification.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "actor": "Billing Services",
+        "parameters": {
+          "prerequisite": "verification"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D010",
+    "text": "Billing Services must notify Audit within 2 hours of escalation. Every Billing escalation must have at least one coordinator.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "actor": "Billing Services",
+        "parameters": {
+          "amount": 2,
+          "unit": "hour",
+          "recipient": "Audit"
+        }
+      },
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "at_least_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D011",
+    "text": "Each Claims queue must have exactly one supervisor.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D012",
+    "text": "Claims Services must inspect case files twice per calendar month beginning January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Claims Services",
+        "parameters": {
+          "amount": 1,
+          "unit": "month",
+          "minimum": 2,
+          "window": "calendar",
+          "anchor": "January 1 UTC"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D013",
+    "text": "Claims Services must close tickets within 3 days of registration.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Claims Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "day",
+          "start_event": "registration"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D014",
+    "text": "Claims Services must approve releases before publication.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "Claims Services",
+        "parameters": {
+          "timing": "before"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D015",
+    "text": "The Claims preparer and signer must be distinct people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D016",
+    "text": "Claims defects must not exceed 3 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "le",
+          "value": "3"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D017",
+    "text": "Claims Services must retain tickets for at least 3 months after closure.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Claims Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "month",
+          "bound": "minimum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D018",
+    "text": "Copying Claims records to private storage is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D019",
+    "text": "Claims Services may release funds only after verification.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "actor": "Claims Services",
+        "parameters": {
+          "prerequisite": "verification"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D020",
+    "text": "Claims Services must notify Audit within 3 hours of escalation. Every Claims escalation must have at least one coordinator.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "actor": "Claims Services",
+        "parameters": {
+          "amount": 3,
+          "unit": "hour",
+          "recipient": "Audit"
+        }
+      },
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "at_least_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D021",
+    "text": "Each Returns queue must have exactly one supervisor.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D022",
+    "text": "Returns Services must inspect case files twice per calendar month beginning January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Returns Services",
+        "parameters": {
+          "amount": 1,
+          "unit": "month",
+          "minimum": 2,
+          "window": "calendar",
+          "anchor": "January 1 UTC"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D023",
+    "text": "Returns Services must close tickets within 4 days of registration.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Returns Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "day",
+          "start_event": "registration"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D024",
+    "text": "Returns Services must approve releases before publication.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "Returns Services",
+        "parameters": {
+          "timing": "before"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D025",
+    "text": "The Returns preparer and signer must be distinct people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D026",
+    "text": "Returns defects must not exceed 4 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "le",
+          "value": "4"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D027",
+    "text": "Returns Services must retain tickets for at least 4 months after closure.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Returns Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "month",
+          "bound": "minimum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D028",
+    "text": "Copying Returns records to private storage is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D029",
+    "text": "Returns Services may release funds only after verification.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "actor": "Returns Services",
+        "parameters": {
+          "prerequisite": "verification"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D030",
+    "text": "Returns Services must notify Audit within 4 hours of escalation. Every Returns escalation must have at least one coordinator.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "actor": "Returns Services",
+        "parameters": {
+          "amount": 4,
+          "unit": "hour",
+          "recipient": "Audit"
+        }
+      },
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "at_least_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D031",
+    "text": "Each Logistics queue must have exactly one supervisor.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D032",
+    "text": "Logistics Services must inspect case files twice per calendar month beginning January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Logistics Services",
+        "parameters": {
+          "amount": 1,
+          "unit": "month",
+          "minimum": 2,
+          "window": "calendar",
+          "anchor": "January 1 UTC"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D033",
+    "text": "Logistics Services must close tickets within 5 days of registration.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Logistics Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "day",
+          "start_event": "registration"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D034",
+    "text": "Logistics Services must approve releases before publication.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "Logistics Services",
+        "parameters": {
+          "timing": "before"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D035",
+    "text": "The Logistics preparer and signer must be distinct people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D036",
+    "text": "Logistics defects must not exceed 5 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "le",
+          "value": "5"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D037",
+    "text": "Logistics Services must retain tickets for at least 5 months after closure.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Logistics Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "month",
+          "bound": "minimum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D038",
+    "text": "Copying Logistics records to private storage is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D039",
+    "text": "Logistics Services may release funds only after verification.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "actor": "Logistics Services",
+        "parameters": {
+          "prerequisite": "verification"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D040",
+    "text": "Logistics Services must notify Audit within 5 hours of escalation. Every Logistics escalation must have at least one coordinator.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "actor": "Logistics Services",
+        "parameters": {
+          "amount": 5,
+          "unit": "hour",
+          "recipient": "Audit"
+        }
+      },
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "at_least_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D041",
+    "text": "Each Staffing queue must have exactly one supervisor.",
+    "expected": [
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "exactly_one"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D042",
+    "text": "Staffing Services must inspect case files twice per calendar month beginning January 1 UTC.",
+    "expected": [
+      {
+        "pattern": "P03",
+        "actor": "Staffing Services",
+        "parameters": {
+          "amount": 1,
+          "unit": "month",
+          "minimum": 2,
+          "window": "calendar",
+          "anchor": "January 1 UTC"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D043",
+    "text": "Staffing Services must close tickets within 6 days of registration.",
+    "expected": [
+      {
+        "pattern": "P04",
+        "actor": "Staffing Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "day",
+          "start_event": "registration"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D044",
+    "text": "Staffing Services must approve releases before publication.",
+    "expected": [
+      {
+        "pattern": "P05",
+        "actor": "Staffing Services",
+        "parameters": {
+          "timing": "before"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D045",
+    "text": "The Staffing preparer and signer must be distinct people.",
+    "expected": [
+      {
+        "pattern": "P06",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D046",
+    "text": "Staffing defects must not exceed 6 percent.",
+    "expected": [
+      {
+        "pattern": "P09",
+        "actor": null,
+        "parameters": {
+          "operator": "le",
+          "value": "6"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D047",
+    "text": "Staffing Services must retain tickets for at least 6 months after closure.",
+    "expected": [
+      {
+        "pattern": "P08",
+        "actor": "Staffing Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "month",
+          "bound": "minimum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D048",
+    "text": "Copying Staffing records to private storage is prohibited.",
+    "expected": [
+      {
+        "pattern": "P11",
+        "actor": null,
+        "parameters": {}
+      }
+    ]
+  },
+  {
+    "id": "D049",
+    "text": "Staffing Services may release funds only after verification.",
+    "expected": [
+      {
+        "pattern": "P12",
+        "actor": "Staffing Services",
+        "parameters": {
+          "prerequisite": "verification"
+        }
+      }
+    ]
+  },
+  {
+    "id": "D050",
+    "text": "Staffing Services must notify Audit within 6 hours of escalation. Every Staffing escalation must have at least one coordinator.",
+    "expected": [
+      {
+        "pattern": "P15",
+        "actor": "Staffing Services",
+        "parameters": {
+          "amount": 6,
+          "unit": "hour",
+          "recipient": "Audit"
+        }
+      },
+      {
+        "pattern": "P01",
+        "actor": null,
+        "parameters": {
+          "quantifier": "at_least_one"
+        }
+      }
+    ]
+  }
+]

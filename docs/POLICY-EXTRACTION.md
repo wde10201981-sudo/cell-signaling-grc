@@ -46,7 +46,7 @@ software behavior only and supply no evidence of live model accuracy.
 
 ## Sprint 3.5.1 · Semantic review
 
-The CLI now produces extraction-5. Each interpreted candidate receives a
+Sprint 3.5.1 produced extraction-5. Each interpreted candidate receives a
 separate challenger request in addition to the section challenge. These share
 the same model. Each candidate includes an actor excerpt or null, optional
 supporting evidence, typed dependency suggestions, validation issues, a
@@ -81,3 +81,38 @@ extra or mismatched candidates. Check failures and follow-up counts separately.
 A field match does not certify evidence quality, wording, links or challenge
 accuracy. Inspect the individual reports. This is a development corpus, not
 an independent certification. No production decisions or graph updates occur.
+
+## Sprint 3.5.2 · Extraction 6
+
+The CLI separates subject, obligation_actor (also actor for scoring), actor_status,
+required_role and proposed_responsible_cell. An explicit actor is a proposed
+quotation, still subject to expert review. Narrow English rules recognize
+unstated performers, frequency windows, percent thresholds and exception IDs.
+Inspect original_actor and original_parameters when rules change a proposal.
+These cues can miss exceptions and unusual phrasing. Section and candidate
+reviews see the corrections. Observations, warnings and questions are advisory.
+Blocking findings, disagreement, uncertainty or validation issues require
+follow-up. Delivery remains disabled even with agreement.
+
+The relationship pass starts empty and uses cited language and parameters.
+A duty may point to a prerequisite (requires), subsequent event (precedes),
+trigger (triggered_by) or referenced requirement (applies_to). Explicit
+implemented_by, supported_by, accountable_to and related_to references use
+simple uppercase identifiers with numeric suffixes. All links are suggestions.
+
+Run the original regression first, then development.
+
+```powershell
+python -m cell_signaling.semantic_benchmark --run
+python -m cell_signaling.semantic_benchmark --run --suite development
+```
+
+The benchmark retries a reset once per chat after model verification. Other
+chat errors end the case. Per-case attempts record logical call ID, attempt,
+role, digest and outcome. Standalone extraction retains single-attempt chat.
+Compare identical corpus hashes and model digests. Components count parameter
+and actor matches among paired patterns only. Failed cases still reduce strict
+recall. The 50 development and 100 reserved synthetic sections are template
+variants. Keep --suite holdout unused during tuning. Seek independent review
+of the reserved keys and test on independently authored policies before
+drawing deployment conclusions.

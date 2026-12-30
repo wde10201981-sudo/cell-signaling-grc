@@ -1,22 +1,28 @@
 """Independent per-candidate checks alongside the whole-section challenger."""
 from .assessment_contract import digest, exact, require, strings, text
 from .local_ollama import obj, enum, array
+from .semantic_language import actor_is_unstated
 from .semantic_rules import REQUIRED, SUPPORTING, validate
 
 TEXT = dict(type='string', minLength=1)
-LINK = obj(dict(type=enum(['trigger','prerequisite','related']), target=TEXT, quote=TEXT))
-REVIEW = obj(dict(verdict=enum(['agree','dispute','uncertain']), reason=TEXT, findings=array(TEXT)))
+REVIEW = obj(dict(verdict=enum(['agree','dispute','uncertain']), reason=TEXT,
+                  blocking_findings=array(TEXT), warnings=array(TEXT),
+                  observations=array(TEXT), questions=array(TEXT)))
 GUIDANCE = (
-    ' Use every mandatory evidence type exactly once. Put optional context in supporting only. '
-    'Actor is the exact source phrase for who must perform the duty, or null if unstated. '
-    'Dependencies are typed links, each with a verbatim excerpt of the supplied quotation '
-    'and target copied from that excerpt. Do not infer prerequisites from adjacent duties. '
-    'Use an empty list if no link is explicit.')
+    'Propose parameters and a routing cell. Explain assumptions in rationale. Use each mandatory evidence type once. Put optional context in supporting. '
+    'Subject is the exact regulated object or population, null if absent. '
+    'Actor is only the explicitly named performer or authorizing party without articles. '
+    'Return JSON null for an unstated performer. Never substitute an object, required role, '
+    'recipient or inferred cell. A requirement to have an owner does not name a performer. '
+    'Use January 1 UTC for calendar windows and as_of for rolling. Monthly is one month, '
+    'quarterly three months. A deadline starts at the triggering event. Inventory is the '
+    'list being checked against the reference population. Use strings for decimals.')
 
 
 def configure(shape, code):
     props = shape['properties']
-    props.update(actor={'type':['string','null']}, dependencies=array(LINK),
+    del props['dependencies']
+    props.update(actor={'type':['string','null']}, subject={'type':['string','null']},
                  evidence_types=array(enum(REQUIRED[code])),
                  supporting=array(enum(SUPPORTING[code])) if SUPPORTING[code] else
                  dict(array(TEXT), maxItems=0))
@@ -24,7 +30,21 @@ def configure(shape, code):
 
 
 def annotate(candidate, details):
-    candidate.update(actor=details['actor'], supporting=details['supporting'])
+    body = candidate['definition']
+    actor = details['actor']
+    subject = details['subject']
+    quote = body['source']['quote']
+    require(actor is None or text(actor), 'Invalid actor')
+    require(subject is None or text(subject), 'Invalid subject')
+    if actor is not None and actor_is_unstated(body['pattern'], quote):
+        candidate['original_actor'] = actor
+        actor = None
+    status = 'unstated' if actor is None else 'explicit'
+    if actor is not None and (not text(actor) or actor not in quote or actor == subject):
+        status = 'ambiguous'
+    candidate.update(actor=actor, obligation_actor=actor, actor_status=status, subject=subject,
+                     required_role=body['parameters'].get('responsibility'),
+                     proposed_responsible_cell=body['responsible_cell'], supporting=details['supporting'])
     candidate['semantic_fingerprint'] = digest(candidate)
 
 
@@ -36,20 +56,32 @@ def check(report, ask, safe):
         errors = validate(code, b['evidence_types'], candidate['supporting'],
                           candidate['suggested_dependencies'], candidate['actor'],
                           b['source']['quote'], b['parameters'])
+        if code in ('P04', 'P08', 'P15') and not any(
+                link['type'] == 'triggered_by' for link in candidate['suggested_dependencies']):
+            errors.append('Verify the start event against the quoted trigger.')
+        if code == 'P12' and not any(
+                link['type'] == 'requires' for link in candidate['suggested_dependencies']):
+            errors.append('Verify the prerequisite against the quoted ordering.')
+        if candidate['actor_status'] == 'ambiguous':
+            errors.append('Check actor against subject and citation.')
+        subject = candidate['subject']
+        if subject is not None and (not text(subject) or subject not in b['source']['quote']):
+            errors.append('Subject requires an exact citation.')
         challenge = ask('review_candidate', safe + 'Check just this obligation against the source. '
                         'Check actor, evidence relevance, scope, dependency direction, units and '
-                        'timing. Identify unsupported claims. Do not require unspecified details.',
+                        'timing. Identify unsupported claims. Try to disprove the proposal. Only material errors belong in blocking_findings. Positive comments go in observations. Unspecified details go in questions.',
                         dict(source=report['source'], candidate=candidate,
                              mandatory=REQUIRED[code], optional=SUPPORTING[code]), REVIEW)
         exact(challenge, REVIEW['properties'])
-        strings(challenge['findings'])
+        for field in ('blocking_findings', 'warnings', 'observations', 'questions'):
+            strings(challenge[field])
         require(challenge['verdict'] in REVIEW['properties']['verdict']['enum']
                 and text(challenge['reason']), 'Invalid candidate challenge')
         candidate.update(challenge=challenge, validation_issues=errors)
         issues.extend(f'{code}: {error}' for error in errors)
-        if challenge['verdict'] != 'agree' or challenge['findings']:
+        if challenge['verdict'] != 'agree' or challenge['blocking_findings']:
             report['status'] = 'needs_follow_up'
     if issues:
         report['status'] = 'needs_follow_up'
-    report['version'] = 'extraction-5'
+    report['version'] = 'extraction-6'
     return report

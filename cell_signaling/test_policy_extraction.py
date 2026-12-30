@@ -82,6 +82,30 @@ class PolicyExtractionTests(unittest.TestCase):
         self.assertFalse(report['delivery_ready'])
 
 
+    def test_live_v2_diagnostic(self):
+        def ask(role, instructions, data, shape):
+            answer = fixture(role, instructions, data, shape)
+            if role == 'interpret':
+                if data['item']['pattern'] == 'P03':
+                    self.assertEqual(shape['properties']['parameters']['properties']['anchor']['enum'],
+                                     ['January 1 UTC'])
+                    answer['parameters']['anchor'] = '2026-01-01T00:00:00Z'
+                else:
+                    answer['evidence_types'].append('review_schedule')
+            return answer
+        result = extract(self.raw, self.meta, ask)
+        issues = ' '.join(result['validation_issues'])
+        self.assertIn('anchor', issues)
+        self.assertIn('review schedule', issues)
+        self.assertNotIn('three months', issues)
+        self.assertEqual(result['status'], 'needs_follow_up')
+
+    def test_questions_separate_from_omissions(self):
+        report = self.altered('challenge', lambda r:r.update(questions=['What review criteria?']))
+        self.assertEqual(report['status'], 'expert_review_required')
+        self.assertFalse(report['delivery_ready'])
+
+
 class ResetTests(unittest.TestCase):
     @patch('cell_signaling.policy_extraction.time.sleep')
     @patch('cell_signaling.policy_extraction.local_request')
